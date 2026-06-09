@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonderland Academy – Where Magic Meets Learning ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700;800&family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+ 
+<style>
+  :root {
+    --sky: #87CEEB;
+    --sky-deep: #5BB8F5;
+    --sky-dawn: #FFD6B0;
+    --sunshine: #FFD93D;
+    --sunshine-deep: #FF9F1C;
+    --candy-pink: #FF6B9D;
+    --candy-light: #FFB3D1;
+    --mint: #6BCCA5;
+    --mint-light: #A8E6CF;
+    --lavender: #B388FF;
+    --lavender-light: #E1D5FF;
+    --coral: #FF8B64;
+    --grass: #7BC67E;
+    --grass-deep: #4CAF50;
+    --cloud: #FFFAF0;
+    --white: #FFFFFF;
+    --text-dark: #3D2B1F;
+    --text-mid: #6B4C3B;
+    --font-display: 'Baloo Bhai 2', cursive;
+    --font-body: 'Fredoka', cursive;
+    --font-alt: 'Nunito', sans-serif;
+  }
+ 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+ 
+  body {
+    font-family: var(--font-body);
+    background: #E8F7FF;
+    overflow-x: hidden;
+    cursor: none;
+  }
+ 
+  /* ===== CUSTOM CURSOR ===== */
+  .cursor {
+    width: 28px; height: 28px;
+    background: radial-gradient(circle, #FFD93D, #FF9F1C);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    box-shadow: 0 0 12px rgba(255,217,61,0.7);
+  }
+  .cursor-trail {
+    width: 12px; height: 12px;
+    background: rgba(255,107,157,0.6);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+  }
+ 
+  /* ===== FLOATING PARTICLES ===== */
+  .particles-container {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 1;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatParticle linear infinite;
+  }
+ 
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+  }
+ 
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 12px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 3px solid rgba(255,107,157,0.2);
+    box-shadow: 0 4px 30px rgba(135,206,235,0.3);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 800;
+    color: var(--candy-pink);
+    text-decoration: none;
+  }
+  .nav-logo-star { font-size: 1.4rem; animation: spinStar 3s linear infinite; }
+  @keyframes spinStar { to { transform: rotate(360deg); } }
+  .nav-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 1rem; font-weight: 600;
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 6px 14px; border-radius: 50px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .nav-links a:hover {
+    background: var(--candy-light);
+    color: var(--candy-pink);
+    transform: translateY(-2px);
+  }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--candy-pink), var(--coral));
+    color: white !important;
+    border-radius: 50px !important;
+    padding: 10px 24px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 20px rgba(255,107,157,0.4);
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 8px 30px rgba(255,107,157,0.5) !important;
+    background: var(--candy-light) !important;
+    color: var(--candy-pink) !important;
+  }
+ 
+  /* ===== SECTION 1: HERO ===== */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #C9EEFF 0%, #A8D8FF 30%, #7BC67E 70%, #5AA05D 100%);
+  }
+ 
+  /* Sky gradient layers */
+  .sky-layer {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 65%;
+    background: linear-gradient(180deg,
+      #6EC6FF 0%,
+      #87CEEB 35%,
+      #B8E4FF 60%,
+      #D4EFFF 80%,
+      #E8F7FF 100%
+    );
+  }
+ 
+  /* RAINBOW */
+  .rainbow-svg {
+    position: absolute;
+    top: 5%; left: 50%;
+    transform: translateX(-50%);
+    width: 90%; max-width: 900px;
+    z-index: 2;
+    opacity: 0;
+  }
+ 
+  /* CLOUDS */
+  .cloud-group { position: absolute; z-index: 3; }
+  .cloud-svg path { transition: all 0.3s; }
+ 
+  .cloud-1 { top: 8%; left: -5%; animation: cloudDrift1 28s ease-in-out infinite; }
+  .cloud-2 { top: 15%; right: -8%; animation: cloudDrift2 35s ease-in-out infinite; }
+  .cloud-3 { top: 5%; left: 20%; animation: cloudDrift3 22s ease-in-out infinite; }
+  .cloud-4 { top: 22%; left: 40%; animation: cloudDrift1 30s ease-in-out infinite reverse; }
+ 
+  @keyframes cloudDrift1 {
+    0%,100% { transform: translateX(0) translateY(0); }
+    33% { transform: translateX(40px) translateY(-12px); }
+    66% { transform: translateX(-20px) translateY(8px); }
+  }
+  @keyframes cloudDrift2 {
+    0%,100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-50px) translateY(-15px); }
+  }
+  @keyframes cloudDrift3 {
+    0%,100% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(25px) translateY(-10px); }
+    75% { transform: translateX(-30px) translateY(12px); }
+  }
+ 
+  /* SUN */
+  .sun-group {
+    position: absolute; top: 4%; right: 8%; z-index: 3;
+    animation: sunFloat 6s ease-in-out infinite;
+  }
+  @keyframes sunFloat {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+  }
+  .sun-ray {
+    transform-origin: center;
+    animation: sunRayPulse 2s ease-in-out infinite alternate;
+  }
+  @keyframes sunRayPulse {
+    from { opacity: 0.7; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1.05); }
+  }
+ 
+  /* BIRDS */
+  .bird-flock { position: absolute; z-index: 4; }
+  .bird-path { animation: birdFly 18s linear infinite; }
+ 
+  @keyframes birdFly {
+    0% { transform: translateX(-200px) translateY(0); }
+    100% { transform: translateX(calc(100vw + 200px)) translateY(-60px); }
+  }
+ 
+  /* BALLOONS */
+  .balloon-group { position: absolute; z-index: 5; }
+  .balloon-1 { left: 8%; bottom: 40%; animation: balloonFloat 8s ease-in-out infinite; }
+  .balloon-2 { left: 12%; bottom: 38%; animation: balloonFloat 10s ease-in-out infinite 1s; }
+  .balloon-3 { right: 10%; bottom: 42%; animation: balloonFloat 9s ease-in-out infinite 0.5s; }
+  .balloon-4 { right: 15%; bottom: 40%; animation: balloonFloat 11s ease-in-out infinite 2s; }
+ 
+  @keyframes balloonFloat {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    33% { transform: translateY(-20px) rotate(3deg); }
+    66% { transform: translateY(-10px) rotate(-2deg); }
+  }
+ 
+  /* SCHOOL BUILDING */
+  .school-building {
+    position: absolute;
+    bottom: 25%;
+    left: 50%; transform: translateX(-50%);
+    z-index: 6;
+    width: 380px;
+  }
+ 
+  /* GROUND / HILLS */
+  .hills-layer {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    z-index: 5;
+  }
+ 
+  /* TREES */
+  .tree-left { position: absolute; bottom: 24%; left: 2%; z-index: 7; }
+  .tree-right { position: absolute; bottom: 24%; right: 3%; z-index: 7; }
+  .tree-ml { position: absolute; bottom: 24%; left: 18%; z-index: 7; }
+  .tree-mr { position: absolute; bottom: 24%; right: 18%; z-index: 7; }
+ 
+  .tree-svg { animation: treeSway 4s ease-in-out infinite; transform-origin: bottom center; }
+  @keyframes treeSway {
+    0%,100% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+  }
+ 
+  /* FLOWERS */
+  .flowers-row {
+    position: absolute; bottom: 22%; left: 0; right: 0;
+    z-index: 8;
+    display: flex; justify-content: space-around;
+    padding: 0 5%;
+  }
+ 
+  /* CHILDREN */
+  .children-group {
+    position: absolute; bottom: 23%; left: 50%; transform: translateX(-50%);
+    z-index: 9;
+    display: flex; gap: 20px;
+    width: 500px;
+  }
+ 
+  /* BUTTERFLIES */
+  .butterfly {
+    position: absolute; z-index: 10;
+  }
+  .butterfly-1 { top: 35%; left: 25%; animation: butterflyFly1 12s ease-in-out infinite; }
+  .butterfly-2 { top: 28%; right: 30%; animation: butterflyFly2 15s ease-in-out infinite 2s; }
+  .butterfly-3 { top: 42%; left: 60%; animation: butterflyFly1 10s ease-in-out infinite 4s; }
+ 
+  @keyframes butterflyFly1 {
+    0% { transform: translate(0,0) rotate(0deg) scaleX(1); }
+    20% { transform: translate(60px,-40px) rotate(15deg) scaleX(1); }
+    40% { transform: translate(120px,-20px) rotate(-10deg) scaleX(-1); }
+    60% { transform: translate(60px,30px) rotate(5deg) scaleX(-1); }
+    80% { transform: translate(-30px,10px) rotate(-15deg) scaleX(1); }
+    100% { transform: translate(0,0) rotate(0deg) scaleX(1); }
+  }
+  @keyframes butterflyFly2 {
+    0% { transform: translate(0,0) scaleX(1); }
+    30% { transform: translate(-80px,-50px) scaleX(-1); }
+    60% { transform: translate(-40px,-80px) scaleX(-1); }
+    100% { transform: translate(0,0) scaleX(1); }
+  }
+ 
+  .butterfly-wing {
+    animation: wingFlap 0.4s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  @keyframes wingFlap {
+    from { transform: scaleX(1) scaleY(0.9); }
+    to { transform: scaleX(0.6) scaleY(1); }
+  }
+ 
+  /* STARS */
+  .star-field {
+    position: absolute; top: 0; left: 0; right: 0; height: 40%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .star-dot {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: starTwinkle 2s ease-in-out infinite;
+  }
+  @keyframes starTwinkle {
+    0%,100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+ 
+  /* HERO TEXT */
+  .hero-content {
+    position: relative; z-index: 15;
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding-top: 120px;
+    text-align: center;
+  }
+  .hero-badge {
+    background: linear-gradient(135deg, var(--sunshine), var(--coral));
+    color: white;
+    font-family: var(--font-body);
+    font-size: 0.85rem; font-weight: 700;
+    padding: 8px 20px; border-radius: 50px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(255,159,28,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: badgePulse 2s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%,100% { box-shadow: 0 4px 16px rgba(255,159,28,0.4); transform: scale(1); }
+    50% { box-shadow: 0 4px 30px rgba(255,159,28,0.7); transform: scale(1.03); }
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: white;
+    text-shadow: 3px 4px 0 rgba(0,0,0,0.12), 0 8px 30px rgba(0,0,0,0.15);
+    margin-bottom: 8px;
+  }
+  .hero-title span { color: var(--sunshine); }
+  .hero-title em {
+    font-style: normal;
+    color: var(--candy-light);
+    display: block;
+  }
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(255,255,255,0.95);
+    max-width: 520px;
+    margin: 12px auto 28px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .hero-buttons {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-magic {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 36px; border-radius: 50px;
+    font-family: var(--font-body); font-size: 1.1rem; font-weight: 700;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-magic::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    transition: width 0.5s, height 0.5s;
+  }
+  .btn-magic:hover::before { width: 300px; height: 300px; }
+  .btn-primary {
+    background: linear-gradient(135deg, #FF6B9D, #FF8B64);
+    color: white;
+    box-shadow: 0 6px 24px rgba(255,107,157,0.45), 0 2px 0 rgba(0,0,0,0.1);
+  }
+  .btn-primary:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 12px 36px rgba(255,107,157,0.55);
+  }
+  .btn-secondary {
+    background: white;
+    color: var(--candy-pink);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  }
+  .btn-secondary:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: var(--lavender-light);
+    color: var(--lavender);
+  }
+ 
+  .hero-stats {
+    position: relative; z-index: 15;
+    display: flex; gap: 32px; justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap; padding: 0 20px;
+  }
+  .stat-bubble {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 24px; padding: 16px 28px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    border: 3px solid rgba(255,107,157,0.2);
+    transform: translateY(0);
+    transition: all 0.3s;
+  }
+  .stat-bubble:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem; font-weight: 800;
+    color: var(--candy-pink);
+    display: block; line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-alt);
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--text-mid);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+ 
+  /* ===== SCROLL INDICATOR ===== */
+  .scroll-hint {
+    position: absolute; bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: white; font-size: 0.85rem; font-family: var(--font-body);
+    opacity: 0.8;
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  @keyframes scrollBounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+ 
+  /* ===== SECTION SHARED ===== */
+  section {
+    position: relative;
+    overflow: hidden;
+  }
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 32px;
+    position: relative; z-index: 2;
+  }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px;
+    padding: 8px 20px; border-radius: 50px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+ 
+  /* ===== SECTION 2: LEARN ===== */
+  #learn {
+    background: linear-gradient(180deg, #E8F4FF 0%, #D4EDFF 50%, #C5E8FF 100%);
+    padding: 0;
+  }
+  .learn-bg-wave {
+    position: absolute; top: -2px; left: 0; right: 0; z-index: 1;
+  }
+  .learn-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .learn-illustration { position: relative; }
+ 
+  /* Rocket scene */
+  .rocket-scene {
+    width: 100%; max-width: 440px;
+    position: relative;
+  }
+  .rocket-svg {
+    position: relative; z-index: 3;
+    animation: rocketIdle 3s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes rocketIdle {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+ 
+  .learn-card {
+    background: white;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    border: 3px solid rgba(179,136,255,0.2);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 20px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .learn-card:hover {
+    transform: translateX(8px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    border-color: var(--lavender);
+  }
+  .learn-icon {
+    width: 64px; height: 64px; border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; flex-shrink: 0;
+  }
+  .learn-card-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .learn-card-desc {
+    font-family: var(--font-alt);
+    font-size: 0.88rem; color: var(--text-mid);
+    line-height: 1.5;
+  }
+ 
+  /* Stars orbit */
+  .star-orbit {
+    position: absolute;
+    animation: orbitStar 6s linear infinite;
+  }
+  @keyframes orbitStar {
+    from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+  }
+ 
+  /* ===== SECTION 3: PLAY ===== */
+  #play {
+    background: linear-gradient(180deg, #C5E8FF 0%, #A8EDCF 40%, #7BC67E 100%);
+  }
+ 
+  .play-scene {
+    position: relative;
+    height: 500px;
+    margin-top: 40px;
+    background: linear-gradient(180deg, transparent 0%, rgba(107,204,165,0.2) 80%);
+    border-radius: 40px;
+    overflow: hidden;
+  }
+ 
+  /* Swings */
+  .swing-frame {
+    position: absolute;
+    top: 20px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+  .swing-rope {
+    transform-origin: top center;
+    animation: swingAnim 3s ease-in-out infinite;
+  }
+  @keyframes swingAnim {
+    0%,100% { transform: rotate(-25deg); }
+    50% { transform: rotate(25deg); }
+  }
+  .swing-rope-2 {
+    animation: swingAnim 3s ease-in-out infinite 0.3s;
+  }
+ 
+  /* Slide */
+  .slide-child {
+    animation: slideDown 4s ease-in-out infinite;
+    transform-origin: top left;
+  }
+  @keyframes slideDown {
+    0%,100% { transform: translateY(-5px); }
+    50% { transform: translateY(5px); }
+  }
+ 
+  /* Bouncing ball */
+  .bounce-ball {
+    animation: ballBounce 1.5s cubic-bezier(0.36, 0, 0.66, -0.56) infinite;
+  }
+  @keyframes ballBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-60px); }
+  }
+ 
+  .play-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .play-card {
+    background: white;
+    border-radius: 32px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .play-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    border-radius: 32px 32px 0 0;
+  }
+  .play-card:nth-child(1)::before { background: linear-gradient(90deg, #FF6B9D, #FF8B64); }
+  .play-card:nth-child(2)::before { background: linear-gradient(90deg, #6BCCA5, #87CEEB); }
+  .play-card:nth-child(3)::before { background: linear-gradient(90deg, #B388FF, #87CEEB); }
+  .play-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+  .play-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+  .play-card-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+  .play-card-desc {
+    font-family: var(--font-alt);
+    font-size: 0.88rem; color: var(--text-mid);
+    line-height: 1.6;
+  }
+ 
+  /* ===== SECTION 4: CREATE ===== */
+  #create {
+    background: linear-gradient(180deg, #7BC67E 0%, #A8D8A5 10%, #FFF0D4 40%, #FFE8F5 100%);
+    padding-top: 80px;
+  }
+ 
+  .create-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+ 
+  .paint-canvas {
+    position: relative; width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+ 
+  .splat {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: splatAppear 4s ease-in-out infinite;
+  }
+  .splat-1 { width: 80px; height: 60px; background: radial-gradient(ellipse, #FF6B9D, transparent); top: 10%; left: 15%; animation-delay: 0s; border-radius: 60% 40% 70% 30%; }
+  .splat-2 { width: 60px; height: 80px; background: radial-gradient(ellipse, #FFD93D, transparent); top: 30%; right: 20%; animation-delay: 0.8s; border-radius: 40% 60% 30% 70%; }
+  .splat-3 { width: 100px; height: 70px; background: radial-gradient(ellipse, #6BCCA5, transparent); bottom: 20%; left: 30%; animation-delay: 1.6s; border-radius: 70% 30% 50% 50%; }
+  .splat-4 { width: 50px; height: 50px; background: radial-gradient(ellipse, #B388FF, transparent); top: 50%; left: 50%; animation-delay: 2.4s; }
+  .splat-5 { width: 70px; height: 50px; background: radial-gradient(ellipse, #FF8B64, transparent); bottom: 30%; right: 15%; animation-delay: 3.2s; border-radius: 30% 70% 40% 60%; }
+ 
+  @keyframes splatAppear {
+    0% { opacity: 0; transform: scale(0) rotate(0deg); }
+    30% { opacity: 0.8; transform: scale(1.2) rotate(20deg); }
+    60% { opacity: 0.6; transform: scale(1) rotate(-10deg); }
+    100% { opacity: 0; transform: scale(0.8) rotate(5deg); }
+  }
+ 
+  .activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .activity-item {
+    background: white;
+    border-radius: 24px;
+    padding: 24px 20px;
+    display: flex; flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: all 0.3s;
+    cursor: default;
+    border: 2px solid transparent;
+  }
+  .activity-item:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--candy-pink);
+  }
+  .activity-emoji { font-size: 2rem; }
+  .activity-name {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    color: var(--text-dark);
+  }
+  .activity-desc {
+    font-family: var(--font-alt);
+    font-size: 0.8rem; color: var(--text-mid);
+    line-height: 1.5;
+  }
+ 
+  /* ===== SECTION 5: GROW ===== */
+  #grow {
+    background: linear-gradient(180deg, #FFE8F5 0%, #F0F8FF 30%, #E8F5E9 70%, #C8E6C9 100%);
+  }
+ 
+  .grow-scene {
+    position: relative;
+    height: 420px;
+    display: flex; align-items: flex-end; justify-content: center;
+    gap: 30px;
+    padding-bottom: 20px;
+  }
+ 
+  .plant-grow {
+    transform-origin: bottom center;
+    transform: scaleY(0);
+    transition: transform 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .plant-grow.sprouted { transform: scaleY(1); }
+ 
+  .flower-bloom {
+    transform-origin: bottom center;
+    transform: scale(0) rotate(-20deg);
+    transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s;
+  }
+  .flower-bloom.bloomed { transform: scale(1) rotate(0deg); }
+ 
+  .grow-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .grow-card {
+    background: white;
+    border-radius: 28px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .grow-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    border-radius: 0 0 28px 28px;
+  }
+  .grow-card:nth-child(1)::after { background: var(--mint); }
+  .grow-card:nth-child(2)::after { background: var(--sunshine); }
+  .grow-card:nth-child(3)::after { background: var(--candy-pink); }
+  .grow-card:nth-child(4)::after { background: var(--lavender); }
+  .grow-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  }
+  .grow-card-icon { font-size: 2.8rem; margin-bottom: 12px; }
+  .grow-card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 6px;
+  }
+  .grow-card-desc {
+    font-family: var(--font-alt);
+    font-size: 0.8rem; color: var(--text-mid); line-height: 1.5;
+  }
+ 
+  /* ===== SECTION 6: TESTIMONIALS ===== */
+  #parents {
+    background: linear-gradient(180deg, #C8E6C9 0%, #E3F2FD 40%, #E8EAF6 100%);
+  }
+ 
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 48px;
+  }
+  .testimonial-card {
+    background: white;
+    border-radius: 32px;
+    padding: 36px 28px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    position: relative;
+    transition: all 0.3s;
+    cursor: default;
+    border: 2px solid transparent;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .testimonial-card:hover {
+    transform: translateY(-8px) !important;
+    border-color: var(--candy-pink);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+  }
+  .testimonial-card .quote-icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 12px;
+    color: var(--candy-light);
+    font-family: Georgia, serif;
+  }
+  .testimonial-text {
+    font-family: var(--font-alt);
+    font-size: 0.95rem; line-height: 1.7;
+    color: var(--text-mid);
+    margin-bottom: 24px;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .author-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    color: var(--text-dark);
+  }
+  .author-role {
+    font-family: var(--font-alt);
+    font-size: 0.8rem; color: var(--text-mid);
+  }
+  .stars-row { color: var(--sunshine); font-size: 0.9rem; margin-top: 4px; }
+ 
+  /* Floating elements around testimonials */
+  .float-star {
+    position: absolute;
+    animation: floatStar 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes floatStar {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(20deg); }
+  }
+ 
+  /* ===== SECTION 7: CTA ===== */
+  #join {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f093fb 60%, #f5576c 100%);
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .cta-bg-orbs {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: orbPulse 6s ease-in-out infinite;
+  }
+  .orb-1 { width: 400px; height: 400px; background: white; top: -100px; right: -100px; animation-delay: 0s; }
+  .orb-2 { width: 300px; height: 300px; background: var(--sunshine); bottom: -80px; left: -80px; animation-delay: 2s; }
+  .orb-3 { width: 200px; height: 200px; background: var(--candy-pink); top: 30%; left: 30%; animation-delay: 4s; }
+ 
+  @keyframes orbPulse {
+    0%,100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(1.1); opacity: 0.22; }
+  }
+ 
+  .cta-content {
+    position: relative; z-index: 5;
+    text-align: center; padding: 100px 32px;
+    max-width: 800px; margin: 0 auto;
+  }
+  .cta-emoji-row {
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+    display: flex; justify-content: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cta-emoji-row span {
+    display: inline-block;
+    animation: emojiDance 2s ease-in-out infinite;
+  }
+  .cta-emoji-row span:nth-child(1) { animation-delay: 0s; }
+  .cta-emoji-row span:nth-child(2) { animation-delay: 0.2s; }
+  .cta-emoji-row span:nth-child(3) { animation-delay: 0.4s; }
+  .cta-emoji-row span:nth-child(4) { animation-delay: 0.6s; }
+  .cta-emoji-row span:nth-child(5) { animation-delay: 0.8s; }
+  @keyframes emojiDance {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-12px) rotate(-8deg); }
+    75% { transform: translateY(-6px) rotate(8deg); }
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .cta-sub {
+    font-family: var(--font-body);
+    font-size: 1.1rem; color: rgba(255,255,255,0.9);
+    margin-bottom: 36px; line-height: 1.6;
+  }
+  .cta-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn-white {
+    background: white;
+    color: #764ba2;
+    font-weight: 700;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+    background: var(--sunshine);
+    color: var(--text-dark);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 3px solid rgba(255,255,255,0.7);
+    color: white;
+  }
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-5px);
+    border-color: white;
+  }
+ 
+  /* ===== FOOTER ===== */
+  footer {
+    background: #1a1f3a;
+    color: rgba(255,255,255,0.8);
+    padding: 60px 32px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-top-wave {
+    position: absolute; top: -2px; left: 0; right: 0;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-top: 20px;
+  }
+  .footer-brand .nav-logo { font-size: 1.4rem; color: white; margin-bottom: 12px; display: flex; }
+  .footer-desc {
+    font-family: var(--font-alt);
+    font-size: 0.88rem; line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+  }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; text-decoration: none;
+    transition: all 0.3s;
+    color: white;
+  }
+  .social-btn:hover { background: var(--candy-pink); transform: translateY(-4px); }
+  .footer-heading {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700;
+    color: white; margin-bottom: 16px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-family: var(--font-alt);
+    font-size: 0.88rem; color: rgba(255,255,255,0.6);
+    text-decoration: none; transition: all 0.2s;
+  }
+  .footer-links a:hover { color: var(--candy-pink); padding-left: 4px; }
+  .footer-bottom {
+    max-width: 1200px; margin: 40px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy {
+    font-family: var(--font-alt);
+    font-size: 0.8rem; color: rgba(255,255,255,0.4);
+  }
+ 
+  /* ===== MAGIC WAND TRAIL ===== */
+  .magic-dot {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9997;
+    animation: magicDotFade 0.8s forwards;
+  }
+  @keyframes magicDotFade {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0); }
+  }
+ 
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .learn-layout, .create-layout { grid-template-columns: 1fr; }
+    .play-cards, .grow-cards { grid-template-columns: 1fr 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .hero-title { font-size: 2.4rem; }
+    .children-group { width: 300px; gap: 10px; }
+    .school-building { width: 260px; }
+    .stat-bubble { padding: 12px 20px; }
+    .stat-num { font-size: 1.8rem; }
+    .activity-grid { grid-template-columns: 1fr; }
+  }
+ 
+  @media (max-width: 480px) {
+    .play-cards, .grow-cards { grid-template-columns: 1fr; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+ 
+  /* ===== PRELOADER ===== */
+  #preloader {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, #87CEEB, #B388FF, #FF6B9D);
+    z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 20px;
+  }
+  .preloader-emoji {
+    font-size: 4rem;
+    animation: preloaderBounce 0.5s ease-in-out infinite alternate;
+  }
+  @keyframes preloaderBounce {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-20px) scale(1.1); }
+  }
+  .preloader-text {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    letter-spacing: 2px;
+  }
+  .preloader-bar {
+    width: 200px; height: 8px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px; overflow: hidden;
+  }
+  .preloader-fill {
+    height: 100%;
+    background: white;
+    border-radius: 10px;
+    width: 0;
+    animation: preloaderLoad 2s ease-out forwards;
+  }
+  @keyframes preloaderLoad {
+    to { width: 100%; }
+  }
+ 
+  /* Stagger animations for children */
+  .child-bounce {
+    animation: childWave 2s ease-in-out infinite;
+  }
+  .child-bounce:nth-child(2) { animation-delay: 0.3s; }
+  .child-bounce:nth-child(3) { animation-delay: 0.6s; }
+ 
+  @keyframes childWave {
+    0%,100% { transform: translateY(0); }
+    40% { transform: translateY(-12px); }
+  }
+ 
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+ 
+  .wave-divider {
+    display: block; width: 100%;
+    overflow: hidden; line-height: 0;
+  }
+ 
+  /* Glowing badge for section eyebrows */
+  .eyebrow-pink { background: rgba(255,107,157,0.12); color: var(--candy-pink); }
+  .eyebrow-blue { background: rgba(135,206,235,0.25); color: #2196F3; }
+  .eyebrow-mint { background: rgba(107,204,165,0.2); color: #2e7d32; }
+  .eyebrow-purple { background: rgba(179,136,255,0.2); color: #6A1B9A; }
+  .eyebrow-coral { background: rgba(255,139,100,0.15); color: #e64a19; }
+ 
+  .number-pill {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+ 
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-emoji">🌈</div>
+  <div class="preloader-text">✨ Opening Wonderland... ✨</div>
+  <div class="preloader-bar"><div class="preloader-fill"></div></div>
+</div>
+ 
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+ 
+<!-- FLOATING PARTICLES -->
+<div class="particles-container" id="particles"></div>
+ 
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-star">⭐</span>
+    Wonderland Academy
+  </a>
+  <ul class="nav-links">
+    <li><a href="#learn">✏️ Learn</a></li>
+    <li><a href="#play">🎡 Play</a></li>
+    <li><a href="#create">🎨 Create</a></li>
+    <li><a href="#grow">🌱 Grow</a></li>
+    <li><a href="#parents">💛 Parents</a></li>
+    <li><a href="#join" class="nav-cta">🚀 Enroll Now</a></li>
+  </ul>
+</nav>
+ 
+<!-- ===== SECTION 1: HERO ===== -->
+<section id="hero">
+  <div class="sky-layer"></div>
+ 
+  <!-- Twinkling stars (only visible as sparkles in sky) -->
+  <div class="star-field" id="starField"></div>
+ 
+  <!-- Sun -->
+  <div class="sun-group">
+    <svg width="100" height="100" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="28" fill="#FFD93D"/>
+      <circle cx="50" cy="50" r="22" fill="#FFEC6E"/>
+      <!-- Rays -->
+      <g class="sun-ray">
+        <rect x="47" y="4" width="6" height="14" rx="3" fill="#FFD93D"/>
+        <rect x="47" y="82" width="6" height="14" rx="3" fill="#FFD93D"/>
+        <rect x="4" y="47" width="14" height="6" rx="3" fill="#FFD93D"/>
+        <rect x="82" y="47" width="14" height="6" rx="3" fill="#FFD93D"/>
+        <rect x="16" y="16" width="14" height="6" rx="3" fill="#FFD93D" transform="rotate(45 23 19)"/>
+        <rect x="70" y="70" width="14" height="6" rx="3" fill="#FFD93D" transform="rotate(45 77 73)"/>
+        <rect x="70" y="16" width="14" height="6" rx="3" fill="#FFD93D" transform="rotate(-45 77 19)"/>
+        <rect x="16" y="70" width="14" height="6" rx="3" fill="#FFD93D" transform="rotate(-45 23 73)"/>
+      </g>
+      <!-- Face -->
+      <circle cx="43" cy="47" r="4" fill="#E65100"/>
+      <circle cx="57" cy="47" r="4" fill="#E65100"/>
+      <path d="M41 57 Q50 64 59 57" stroke="#E65100" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+ 
+  <!-- Rainbow -->
+  <svg class="rainbow-svg" id="rainbow" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="blur-rainbow"><feGaussianBlur stdDeviation="2"/></filter>
+    </defs>
+    <path d="M50,270 Q450,-60 850,270" fill="none" stroke="#FF0000" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+    <path d="M70,270 Q450,-30 830,270" fill="none" stroke="#FF7700" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+    <path d="M90,270 Q450,0 810,270" fill="none" stroke="#FFD93D" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+    <path d="M110,270 Q450,30 790,270" fill="none" stroke="#44CC44" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+    <path d="M130,270 Q450,55 770,270" fill="none" stroke="#3399FF" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+    <path d="M150,270 Q450,80 750,270" fill="none" stroke="#8844FF" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+    <path d="M170,270 Q450,105 730,270" fill="none" stroke="#FF44CC" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+  </svg>
+ 
+  <!-- Cloud 1 -->
+  <div class="cloud-group cloud-1">
+    <svg width="220" height="90" viewBox="0 0 220 90">
+      <ellipse cx="110" cy="65" rx="90" ry="35" fill="white" opacity="0.95"/>
+      <circle cx="75" cy="55" r="32" fill="white" opacity="0.95"/>
+      <circle cx="120" cy="45" r="40" fill="white" opacity="0.95"/>
+      <circle cx="165" cy="55" r="28" fill="white" opacity="0.95"/>
+    </svg>
+  </div>
+ 
+  <!-- Cloud 2 -->
+  <div class="cloud-group cloud-2">
+    <svg width="180" height="75" viewBox="0 0 180 75">
+      <ellipse cx="90" cy="55" rx="72" ry="28" fill="white" opacity="0.9"/>
+      <circle cx="60" cy="45" r="26" fill="white" opacity="0.9"/>
+      <circle cx="100" cy="38" r="32" fill="white" opacity="0.9"/>
+      <circle cx="140" cy="45" r="22" fill="white" opacity="0.9"/>
+    </svg>
+  </div>
+ 
+  <!-- Cloud 3 -->
+  <div class="cloud-group cloud-3">
+    <svg width="140" height="60" viewBox="0 0 140 60">
+      <ellipse cx="70" cy="44" rx="56" ry="22" fill="rgba(255,255,255,0.85)"/>
+      <circle cx="50" cy="36" r="20" fill="rgba(255,255,255,0.85)"/>
+      <circle cx="82" cy="30" r="26" fill="rgba(255,255,255,0.85)"/>
+      <circle cx="112" cy="36" r="18" fill="rgba(255,255,255,0.85)"/>
+    </svg>
+  </div>
+ 
+  <!-- Cloud 4 -->
+  <div class="cloud-group cloud-4">
+    <svg width="160" height="65" viewBox="0 0 160 65">
+      <ellipse cx="80" cy="50" rx="64" ry="24" fill="rgba(255,255,255,0.8)"/>
+      <circle cx="55" cy="42" r="23" fill="rgba(255,255,255,0.8)"/>
+      <circle cx="92" cy="35" r="29" fill="rgba(255,255,255,0.8)"/>
+      <circle cx="128" cy="42" r="20" fill="rgba(255,255,255,0.8)"/>
+    </svg>
+  </div>
+ 
+  <!-- Birds flock -->
+  <div class="bird-flock" style="top:12%; left:-10%">
+    <svg width="200" height="60" viewBox="0 0 200 60" class="bird-path">
+      <!-- Bird 1 -->
+      <path d="M10,20 Q18,14 26,20" stroke="#555" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M10,20 Q18,26 26,20" stroke="#555" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Bird 2 -->
+      <path d="M50,15 Q58,9 66,15" stroke="#555" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M50,15 Q58,21 66,15" stroke="#555" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Bird 3 -->
+      <path d="M85,30 Q93,24 101,30" stroke="#555" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Bird 4 small -->
+      <path d="M120,10 Q126,6 132,10" stroke="#666" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Bird 5 small -->
+      <path d="M155,25 Q161,21 167,25" stroke="#666" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+ 
+  <!-- Balloons left -->
+  <div class="balloon-group balloon-1">
+    <svg width="45" height="90" viewBox="0 0 45 90">
+      <ellipse cx="22" cy="28" rx="18" ry="24" fill="#FF6B9D"/>
+      <ellipse cx="22" cy="20" rx="8" ry="4" fill="rgba(255,255,255,0.4)"/>
+      <path d="M22,52 L20,80 L22,85 L24,80 L22,52" fill="none" stroke="#FF6B9D" stroke-width="2"/>
+      <circle cx="22" cy="52" r="3" fill="#FF6B9D"/>
+    </svg>
+  </div>
+  <div class="balloon-group balloon-2">
+    <svg width="40" height="82" viewBox="0 0 40 82">
+      <ellipse cx="20" cy="26" rx="16" ry="21" fill="#FFD93D"/>
+      <ellipse cx="20" cy="18" rx="7" ry="3.5" fill="rgba(255,255,255,0.4)"/>
+      <path d="M20,47 L18,73 L20,78 L22,73 L20,47" fill="none" stroke="#FFD93D" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="balloon-group balloon-3">
+    <svg width="48" height="95" viewBox="0 0 48 95">
+      <ellipse cx="24" cy="30" rx="20" ry="26" fill="#B388FF"/>
+      <ellipse cx="24" cy="20" rx="9" ry="4.5" fill="rgba(255,255,255,0.4)"/>
+      <path d="M24,56 L22,84 L24,90 L26,84 L24,56" fill="none" stroke="#B388FF" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="balloon-group balloon-4">
+    <svg width="38" height="78" viewBox="0 0 38 78">
+      <ellipse cx="19" cy="24" rx="15" ry="20" fill="#6BCCA5"/>
+      <ellipse cx="19" cy="16" rx="7" ry="3" fill="rgba(255,255,255,0.4)"/>
+      <path d="M19,44 L17,68 L19,73 L21,68 L19,44" fill="none" stroke="#6BCCA5" stroke-width="2"/>
+    </svg>
+  </div>
+ 
+  <!-- HILLS -->
+  <div class="hills-layer">
+    <svg viewBox="0 0 1440 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="280">
+      <!-- Back hill green -->
+      <path d="M0,200 Q180,60 360,160 Q540,260 720,120 Q900,0 1080,120 Q1260,240 1440,160 L1440,280 L0,280 Z" fill="#8BC34A"/>
+      <!-- Front hill darker -->
+      <path d="M0,240 Q200,160 400,200 Q600,240 800,180 Q1000,120 1200,190 Q1300,220 1440,200 L1440,280 L0,280 Z" fill="#7BC67E"/>
+      <!-- Path -->
+      <path d="M600,280 Q680,240 760,280" fill="#A5D6A7" stroke="none"/>
+      <!-- Ground -->
+      <rect x="0" y="265" width="1440" height="15" fill="#66BB6A"/>
+    </svg>
+  </div>
+ 
+  <!-- SCHOOL BUILDING -->
+  <div class="school-building">
+    <svg viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- Main building -->
+      <rect x="40" y="100" width="300" height="170" rx="6" fill="#FFF9C4"/>
+      <rect x="40" y="100" width="300" height="170" rx="6" stroke="#F9A825" stroke-width="3" fill="none"/>
+ 
+      <!-- Roof -->
+      <polygon points="20,105 190,20 360,105" fill="#FF7043"/>
+      <polygon points="20,105 190,20 360,105" stroke="#E64A19" stroke-width="3" fill="none"/>
+ 
+      <!-- Chimney -->
+      <rect x="260" y="35" width="24" height="45" rx="4" fill="#BDBDBD"/>
+      <rect x="256" y="30" width="32" height="10" rx="4" fill="#9E9E9E"/>
+      <!-- Smoke -->
+      <circle cx="272" cy="20" r="6" fill="rgba(200,200,200,0.6)">
+        <animateTransform attributeName="transform" type="translate" values="0,0;-5,-15;-8,-28" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="276" cy="12" r="8" fill="rgba(200,200,200,0.5)">
+        <animateTransform attributeName="transform" type="translate" values="0,0;3,-18;7,-32" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+      </circle>
+ 
+      <!-- Flag on top -->
+      <line x1="190" y1="20" x2="190" y2="-15" stroke="#9E9E9E" stroke-width="3"/>
+      <polygon points="190,-15 190,5 215,-5" fill="#FF6B9D">
+        <animateTransform attributeName="transform" type="rotate" values="-5,190,-5;5,190,-5;-5,190,-5" dur="1.5s" repeatCount="indefinite"/>
+      </polygon>
+ 
+      <!-- Windows top row -->
+      <rect x="80" y="125" width="55" height="50" rx="8" fill="#87CEEB" stroke="#29B6F6" stroke-width="2"/>
+      <rect x="163" y="125" width="55" height="50" rx="8" fill="#87CEEB" stroke="#29B6F6" stroke-width="2"/>
+      <rect x="246" y="125" width="55" height="50" rx="8" fill="#87CEEB" stroke="#29B6F6" stroke-width="2"/>
+ 
+      <!-- Window gleam -->
+      <line x1="86" y1="131" x2="86" y2="145" stroke="white" stroke-width="2" opacity="0.7"/>
+      <line x1="169" y1="131" x2="169" y2="145" stroke="white" stroke-width="2" opacity="0.7"/>
+      <line x1="252" y1="131" x2="252" y2="145" stroke="white" stroke-width="2" opacity="0.7"/>
+ 
+      <!-- Happy face in windows -->
+      <circle cx="107" cy="143" r="5" fill="#FFD93D"/>
+      <circle cx="190" cy="143" r="5" fill="#FF6B9D"/>
+      <circle cx="273" cy="143" r="5" fill="#B388FF"/>
+ 
+      <!-- Door -->
+      <path d="M155,270 L155,195 Q190,175 225,195 L225,270 Z" fill="#A1887F"/>
+      <rect x="160" y="200" width="60" height="70" rx="4" fill="#8D6E63"/>
+      <circle cx="215" cy="238" r="5" fill="#FFD93D"/>
+      <!-- Door window -->
+      <ellipse cx="190" cy="215" rx="18" ry="22" fill="#87CEEB" opacity="0.8"/>
+ 
+      <!-- Sign -->
+      <rect x="110" y="182" width="160" height="26" rx="8" fill="#FF7043"/>
+      <text x="190" y="200" text-anchor="middle" font-family="'Baloo Bhai 2', cursive" font-size="13" font-weight="700" fill="white">WONDERLAND ACADEMY</text>
+ 
+      <!-- Stairs -->
+      <rect x="145" y="268" width="90" height="8" rx="2" fill="#BCAAA4"/>
+      <rect x="135" y="274" width="110" height="6" rx="2" fill="#A1887F"/>
+ 
+      <!-- Stars on building -->
+      <text x="75" y="110" font-size="14" opacity="0.6">⭐</text>
+      <text x="288" y="110" font-size="14" opacity="0.6">⭐</text>
+    </svg>
+  </div>
+ 
+  <!-- TREES -->
+  <div class="tree-left">
+    <svg width="70" height="110" viewBox="0 0 70 110" class="tree-svg">
+      <rect x="30" y="75" width="10" height="35" rx="4" fill="#795548"/>
+      <ellipse cx="35" cy="50" rx="28" ry="35" fill="#4CAF50"/>
+      <ellipse cx="35" cy="35" rx="20" ry="28" fill="#66BB6A"/>
+      <ellipse cx="35" cy="22" rx="13" ry="20" fill="#81C784"/>
+      <circle cx="28" cy="45" r="5" fill="#A5D6A7" opacity="0.6"/>
+    </svg>
+  </div>
+  <div class="tree-right">
+    <svg width="80" height="120" viewBox="0 0 80 120" class="tree-svg" style="animation-delay:0.5s">
+      <rect x="34" y="85" width="12" height="35" rx="4" fill="#6D4C41"/>
+      <ellipse cx="40" cy="58" rx="32" ry="40" fill="#388E3C"/>
+      <ellipse cx="40" cy="40" rx="24" ry="30" fill="#4CAF50"/>
+      <ellipse cx="40" cy="25" rx="16" ry="22" fill="#66BB6A"/>
+    </svg>
+  </div>
+  <div class="tree-ml">
+    <svg width="55" height="90" viewBox="0 0 55 90" class="tree-svg" style="animation-delay:1s">
+      <rect x="23" y="62" width="9" height="28" rx="3" fill="#8D6E63"/>
+      <ellipse cx="27" cy="42" rx="22" ry="28" fill="#558B2F"/>
+      <ellipse cx="27" cy="28" rx="16" ry="22" fill="#7CB342"/>
+      <ellipse cx="27" cy="16" rx="11" ry="16" fill="#9CCC65"/>
+    </svg>
+  </div>
+  <div class="tree-mr">
+    <svg width="60" height="100" viewBox="0 0 60 100" class="tree-svg" style="animation-delay:1.5s">
+      <rect x="25" y="70" width="10" height="30" rx="3" fill="#5D4037"/>
+      <ellipse cx="30" cy="48" rx="25" ry="32" fill="#2E7D32"/>
+      <ellipse cx="30" cy="32" rx="18" ry="25" fill="#388E3C"/>
+      <ellipse cx="30" cy="18" rx="12" ry="18" fill="#43A047"/>
+    </svg>
+  </div>
+ 
+  <!-- FLOWERS ROW -->
+  <div class="flowers-row">
+    <!-- Multiple small flowers -->
+    <svg width="36" height="48" viewBox="0 0 36 48"><circle cx="18" cy="20" r="8" fill="#FF6B9D"/><circle cx="10" cy="14" r="6" fill="#FFB3D1"/><circle cx="26" cy="14" r="6" fill="#FFB3D1"/><circle cx="10" cy="26" r="6" fill="#FFB3D1"/><circle cx="26" cy="26" r="6" fill="#FFB3D1"/><circle cx="18" cy="20" r="5" fill="#FFD93D"/><rect x="16" y="28" width="4" height="18" rx="2" fill="#66BB6A"/></svg>
+    <svg width="32" height="44" viewBox="0 0 32 44"><circle cx="16" cy="18" r="7" fill="#FFD93D"/><circle cx="9" cy="12" r="5" fill="#FFEC6E"/><circle cx="23" cy="12" r="5" fill="#FFEC6E"/><circle cx="9" cy="24" r="5" fill="#FFEC6E"/><circle cx="23" cy="24" r="5" fill="#FFEC6E"/><circle cx="16" cy="18" r="4" fill="#FF9F1C"/><rect x="14" y="25" width="4" height="17" rx="2" fill="#66BB6A"/></svg>
+    <svg width="38" height="50" viewBox="0 0 38 50"><circle cx="19" cy="22" r="9" fill="#B388FF"/><circle cx="10" cy="14" r="7" fill="#CE93D8"/><circle cx="28" cy="14" r="7" fill="#CE93D8"/><circle cx="10" cy="30" r="7" fill="#CE93D8"/><circle cx="28" cy="30" r="7" fill="#CE93D8"/><circle cx="19" cy="22" r="5" fill="#FFD93D"/><rect x="17" y="31" width="4" height="19" rx="2" fill="#66BB6A"/></svg>
+    <svg width="30" height="42" viewBox="0 0 30 42"><circle cx="15" cy="17" r="7" fill="#FF8B64"/><circle cx="8" cy="11" r="5" fill="#FFAB91"/><circle cx="22" cy="11" r="5" fill="#FFAB91"/><circle cx="8" cy="23" r="5" fill="#FFAB91"/><circle cx="22" cy="23" r="5" fill="#FFAB91"/><circle cx="15" cy="17" r="4" fill="#FFD93D"/><rect x="13" y="24" width="4" height="16" rx="2" fill="#66BB6A"/></svg>
+    <svg width="34" height="46" viewBox="0 0 34 46"><circle cx="17" cy="20" r="8" fill="#6BCCA5"/><circle cx="10" cy="13" r="6" fill="#A8E6CF"/><circle cx="24" cy="13" r="6" fill="#A8E6CF"/><circle cx="10" cy="27" r="6" fill="#A8E6CF"/><circle cx="24" cy="27" r="6" fill="#A8E6CF"/><circle cx="17" cy="20" r="4" fill="#FFD93D"/><rect x="15" y="28" width="4" height="16" rx="2" fill="#66BB6A"/></svg>
+    <svg width="36" height="48" viewBox="0 0 36 48"><circle cx="18" cy="20" r="8" fill="#FF6B9D"/><circle cx="10" cy="14" r="6" fill="#FFB3D1"/><circle cx="26" cy="14" r="6" fill="#FFB3D1"/><circle cx="10" cy="26" r="6" fill="#FFB3D1"/><circle cx="26" cy="26" r="6" fill="#FFB3D1"/><circle cx="18" cy="20" r="5" fill="#FFD93D"/><rect x="16" y="28" width="4" height="18" rx="2" fill="#66BB6A"/></svg>
+    <svg width="32" height="44" viewBox="0 0 32 44"><circle cx="16" cy="18" r="7" fill="#FFD93D"/><circle cx="9" cy="12" r="5" fill="#FFEC6E"/><circle cx="23" cy="12" r="5" fill="#FFEC6E"/><circle cx="9" cy="24" r="5" fill="#FFEC6E"/><circle cx="23" cy="24" r="5" fill="#FFEC6E"/><circle cx="16" cy="18" r="4" fill="#FF9F1C"/><rect x="14" y="25" width="4" height="17" rx="2" fill="#66BB6A"/></svg>
+  </div>
+ 
+  <!-- CHILDREN -->
+  <div class="children-group">
+    <!-- Child 1 - girl with ponytails -->
+    <div class="child-bounce">
+      <svg width="72" height="130" viewBox="0 0 72 130">
+        <!-- Hair ponytails -->
+        <ellipse cx="18" cy="22" rx="10" ry="8" fill="#5D4037" transform="rotate(-30 18 22)"/>
+        <ellipse cx="54" cy="22" rx="10" ry="8" fill="#5D4037" transform="rotate(30 54 22)"/>
+        <!-- Head -->
+        <circle cx="36" cy="30" r="22" fill="#FFCCBC"/>
+        <ellipse cx="28" cy="42" rx="8" ry="6" fill="#FFAB91"/>
+        <!-- Hair -->
+        <path d="M14,25 Q18,8 36,8 Q54,8 58,25" fill="#5D4037"/>
+        <!-- Eyes -->
+        <circle cx="28" cy="26" r="4" fill="#333"/>
+        <circle cx="44" cy="26" r="4" fill="#333"/>
+        <circle cx="29" cy="25" r="1.5" fill="white"/>
+        <circle cx="45" cy="25" r="1.5" fill="white"/>
+        <!-- Mouth smile -->
+        <path d="M27,36 Q36,44 45,36" stroke="#E91E63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Dress -->
+        <path d="M20,52 Q36,44 52,52 L58,100 L14,100 Z" fill="#FF6B9D"/>
+        <!-- Collar -->
+        <path d="M26,52 Q36,60 46,52" fill="none" stroke="white" stroke-width="2"/>
+        <!-- Arms waving -->
+        <path d="M20,60 Q8,50 4,38" stroke="#FFCCBC" stroke-width="8" fill="none" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" values="-10,20,60;15,20,60;-10,20,60" dur="1.5s" repeatCount="indefinite"/>
+        </path>
+        <path d="M52,60 Q64,50 68,38" stroke="#FFCCBC" stroke-width="8" fill="none" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" values="10,52,60;-15,52,60;10,52,60" dur="1.5s" begin="0.2s" repeatCount="indefinite"/>
+        </path>
+        <!-- Hand -->
+        <circle cx="4" cy="36" r="6" fill="#FFCCBC"/>
+        <circle cx="68" cy="36" r="6" fill="#FFCCBC"/>
+        <!-- Legs -->
+        <rect x="23" y="100" width="11" height="28" rx="5" fill="#FFCCBC"/>
+        <rect x="38" y="100" width="11" height="28" rx="5" fill="#FFCCBC"/>
+        <!-- Shoes -->
+        <ellipse cx="28" cy="128" rx="10" ry="5" fill="#E91E63"/>
+        <ellipse cx="44" cy="128" rx="10" ry="5" fill="#E91E63"/>
+        <!-- Hair accessories -->
+        <circle cx="18" cy="14" r="5" fill="#FF6B9D"/>
+        <circle cx="54" cy="14" r="5" fill="#FFD93D"/>
+      </svg>
+    </div>
+ 
+    <!-- Child 2 - boy with cap -->
+    <div class="child-bounce" style="margin-top: -10px">
+      <svg width="76" height="138" viewBox="0 0 76 138">
+        <!-- Head -->
+        <circle cx="38" cy="33" r="25" fill="#FFE0B2"/>
+        <!-- Hair -->
+        <path d="M13,28 Q15,6 38,6 Q61,6 63,28" fill="#FF8F00"/>
+        <!-- Cap -->
+        <path d="M13,26 Q38,10 63,26" fill="#2196F3" stroke="#1565C0" stroke-width="2"/>
+        <rect x="8" y="24" width="60" height="8" rx="4" fill="#1976D2"/>
+        <rect x="4" y="26" width="20" height="6" rx="3" fill="#1565C0"/>
+        <!-- Eyes -->
+        <circle cx="30" cy="31" r="4" fill="#333"/>
+        <circle cx="46" cy="31" r="4" fill="#333"/>
+        <circle cx="31" cy="30" r="1.5" fill="white"/>
+        <circle cx="47" cy="30" r="1.5" fill="white"/>
+        <!-- Freckles -->
+        <circle cx="26" cy="37" r="1.5" fill="#FFB74D" opacity="0.7"/>
+        <circle cx="50" cy="37" r="1.5" fill="#FFB74D" opacity="0.7"/>
+        <!-- Mouth -->
+        <path d="M30,40 Q38,48 46,40" stroke="#E64A19" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Body - tshirt -->
+        <path d="M18,58 Q38,50 58,58 L64,110 L12,110 Z" fill="#4CAF50"/>
+        <path d="M18,58 Q28,65 38,62 Q48,65 58,58" fill="none" stroke="#388E3C" stroke-width="2"/>
+        <!-- Number on shirt -->
+        <text x="38" y="85" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="white">7</text>
+        <!-- Arms -->
+        <path d="M18,65 Q6,56 2,44" stroke="#FFE0B2" stroke-width="9" fill="none" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" values="5,18,65;-20,18,65;5,18,65" dur="1.8s" repeatCount="indefinite"/>
+        </path>
+        <path d="M58,65 Q70,56 74,44" stroke="#FFE0B2" stroke-width="9" fill="none" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" values="-5,58,65;20,58,65;-5,58,65" dur="1.8s" begin="0.3s" repeatCount="indefinite"/>
+        </path>
+        <circle cx="2" cy="42" r="7" fill="#FFE0B2"/>
+        <circle cx="74" cy="42" r="7" fill="#FFE0B2"/>
+        <!-- Legs -->
+        <rect x="22" y="110" width="13" height="26" rx="6" fill="#FFE0B2"/>
+        <rect x="41" y="110" width="13" height="26" rx="6" fill="#FFE0B2"/>
+        <!-- Shoes -->
+        <ellipse cx="28" cy="135" rx="12" ry="5" fill="#1565C0"/>
+        <ellipse cx="48" cy="135" rx="12" ry="5" fill="#1565C0"/>
+        <!-- Shorts -->
+        <rect x="12" y="105" width="52" height="14" rx="4" fill="#1976D2"/>
+      </svg>
+    </div>
+ 
+    <!-- Child 3 - girl with curly hair -->
+    <div class="child-bounce" style="margin-top: 5px">
+      <svg width="68" height="125" viewBox="0 0 68 125">
+        <!-- Curly hair background -->
+        <circle cx="18" cy="26" r="12" fill="#6D4C41"/>
+        <circle cx="50" cy="26" r="12" fill="#6D4C41"/>
+        <circle cx="34" cy="16" r="14" fill="#6D4C41"/>
+        <!-- Head -->
+        <circle cx="34" cy="30" r="21" fill="#8D5524"/>
+        <!-- More curly hair -->
+        <circle cx="14" cy="24" r="9" fill="#4E342E"/>
+        <circle cx="54" cy="24" r="9" fill="#4E342E"/>
+        <circle cx="34" cy="10" r="12" fill="#4E342E"/>
+        <!-- Eyes big -->
+        <circle cx="27" cy="27" r="5" fill="#333"/>
+        <circle cx="41" cy="27" r="5" fill="#333"/>
+        <circle cx="28" cy="26" r="2" fill="white"/>
+        <circle cx="42" cy="26" r="2" fill="white"/>
+        <!-- Stars in eyes -->
+        <circle cx="28.5" cy="25.5" r="0.8" fill="white"/>
+        <!-- Smile big -->
+        <path d="M24,36 Q34,45 44,36" stroke="#C62828" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Teeth -->
+        <path d="M26,37 Q34,44 42,37" fill="white" opacity="0.8"/>
+        <!-- Dress floral -->
+        <path d="M17,51 Q34,42 51,51 L57,100 L11,100 Z" fill="#FF8B64"/>
+        <!-- Flower on dress -->
+        <circle cx="34" cy="70" r="8" fill="#FFD93D" opacity="0.8"/>
+        <circle cx="34" cy="70" r="4" fill="#FF6B9D"/>
+        <!-- Arms -->
+        <path d="M17,58 Q5,48 2,36" stroke="#8D5524" stroke-width="8" fill="none" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" values="-15,17,58;10,17,58;-15,17,58" dur="2s" repeatCount="indefinite"/>
+        </path>
+        <path d="M51,58 Q63,48 66,36" stroke="#8D5524" stroke-width="8" fill="none" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" values="15,51,58;-10,51,58;15,51,58" dur="2s" begin="0.4s" repeatCount="indefinite"/>
+        </path>
+        <circle cx="2" cy="34" r="6" fill="#8D5524"/>
+        <circle cx="66" cy="34" r="6" fill="#8D5524"/>
+        <!-- Legs -->
+        <rect x="21" y="100" width="11" height="24" rx="5" fill="#8D5524"/>
+        <rect x="36" y="100" width="11" height="24" rx="5" fill="#8D5524"/>
+        <ellipse cx="26" cy="123" rx="9" ry="4" fill="#C62828"/>
+        <ellipse cx="42" cy="123" rx="9" ry="4" fill="#C62828"/>
+      </svg>
+    </div>
+  </div>
+ 
+  <!-- BUTTERFLIES -->
+  <div class="butterfly butterfly-1">
+    <svg width="50" height="40" viewBox="0 0 50 40">
+      <g class="butterfly-wing">
+        <ellipse cx="13" cy="16" rx="12" ry="15" fill="#FF6B9D" opacity="0.85"/>
+        <ellipse cx="13" cy="26" rx="10" ry="10" fill="#FF8B64" opacity="0.75"/>
+      </g>
+      <g class="butterfly-wing" style="transform-origin: right center">
+        <ellipse cx="37" cy="16" rx="12" ry="15" fill="#FF6B9D" opacity="0.85"/>
+        <ellipse cx="37" cy="26" rx="10" ry="10" fill="#FF8B64" opacity="0.75"/>
+      </g>
+      <ellipse cx="25" cy="20" rx="3" ry="12" fill="#333"/>
+      <path d="M22,8 Q18,2 14,0" stroke="#333" stroke-width="1.5" fill="none"/>
+      <path d="M28,8 Q32,2 36,0" stroke="#333" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+ 
+  <div class="butterfly butterfly-2">
+    <svg width="44" height="36" viewBox="0 0 44 36">
+      <g class="butterfly-wing">
+        <ellipse cx="11" cy="14" rx="10" ry="13" fill="#B388FF" opacity="0.85"/>
+        <ellipse cx="11" cy="24" rx="8" ry="9" fill="#7B1FA2" opacity="0.6"/>
+      </g>
+      <g class="butterfly-wing" style="transform-origin: right center">
+        <ellipse cx="33" cy="14" rx="10" ry="13" fill="#B388FF" opacity="0.85"/>
+        <ellipse cx="33" cy="24" rx="8" ry="9" fill="#7B1FA2" opacity="0.6"/>
+      </g>
+      <ellipse cx="22" cy="18" rx="3" ry="11" fill="#333"/>
+    </svg>
+  </div>
+ 
+  <div class="butterfly butterfly-3">
+    <svg width="40" height="32" viewBox="0 0 40 32">
+      <g class="butterfly-wing">
+        <ellipse cx="10" cy="12" rx="9" ry="11" fill="#FFD93D" opacity="0.9"/>
+        <ellipse cx="10" cy="22" rx="7" ry="8" fill="#FF9F1C" opacity="0.75"/>
+      </g>
+      <g class="butterfly-wing" style="transform-origin: right center">
+        <ellipse cx="30" cy="12" rx="9" ry="11" fill="#FFD93D" opacity="0.9"/>
+        <ellipse cx="30" cy="22" rx="7" ry="8" fill="#FF9F1C" opacity="0.75"/>
+      </g>
+      <ellipse cx="20" cy="16" rx="2.5" ry="10" fill="#333"/>
+    </svg>
+  </div>
+ 
+  <!-- HERO CONTENT -->
+  <div class="hero-content">
+    <div class="hero-badge">🌟 Admissions Open 2025–26</div>
+    <h1 class="hero-title">
+      Welcome to<br>
+      <span>Wonderland</span>
+      <em>Academy ✨</em>
+    </h1>
+    <p class="hero-sub">Where every child's imagination takes flight. A magical place where learning, play, and joy blend into one extraordinary adventure.</p>
+    <div class="hero-buttons">
+      <a href="#join" class="btn-magic btn-primary">🚀 Start the Adventure</a>
+      <a href="#learn" class="btn-magic btn-secondary">🎯 Explore Programs</a>
+    </div>
+  </div>
+ 
+  <div class="hero-stats">
+    <div class="stat-bubble">
+      <span class="stat-num" data-target="850">0</span>
+      <span class="stat-label">Happy Kids</span>
+    </div>
+    <div class="stat-bubble">
+      <span class="stat-num" data-target="12">0</span>
+      <span class="stat-label">Years of Magic</span>
+    </div>
+    <div class="stat-bubble">
+      <span class="stat-num" data-target="48">0</span>
+      <span class="stat-label">Expert Teachers</span>
+    </div>
+    <div class="stat-bubble">
+      <span class="stat-num" data-target="98">0</span>
+      <span class="stat-label">% Parent Satisfaction</span>
+    </div>
+  </div>
+ 
+  <div class="scroll-hint">
+    <span>Scroll for more magic</span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 5v14M5 12l7 7 7-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+ 
+<!-- Wave divider -->
+<div class="wave-divider" style="background:#E8F4FF; margin-top:-2px">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60" width="100%">
+    <path d="M0,0 Q360,60 720,30 Q1080,0 1440,40 L1440,0 Z" fill="#7BC67E"/>
+  </svg>
+</div>
+ 
+<!-- ===== SECTION 2: LEARN ===== -->
+<section id="learn">
+  <svg class="learn-bg-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" height="80" width="100%">
+    <path d="M0,40 Q360,-10 720,40 Q1080,90 1440,30 L1440,0 L0,0 Z" fill="#C5E8FF"/>
+  </svg>
+  <div class="section-inner">
+    <div class="learn-layout">
+      <div class="learn-illustration">
+        <div class="rocket-scene">
+          <!-- Rocket scene with stars and orbit -->
+          <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" width="100%">
+            <!-- Background circle -->
+            <circle cx="200" cy="210" r="180" fill="rgba(135,206,235,0.15)" stroke="rgba(135,206,235,0.3)" stroke-width="2" stroke-dasharray="8,6"/>
+ 
+            <!-- Orbiting stars -->
+            <g style="transform-origin:200px 210px; animation: orbitStar 6s linear infinite">
+              <polygon points="200,35 204,47 218,47 207,55 211,67 200,59 189,67 193,55 182,47 196,47" fill="#FFD93D" transform="translate(-3,-3) scale(0.7)"/>
+            </g>
+            <g style="transform-origin:200px 210px; animation: orbitStar 8s linear infinite reverse">
+              <polygon points="200,35 204,47 218,47 207,55 211,67 200,59 189,67 193,55 182,47 196,47" fill="#FF6B9D" transform="translate(140,170) scale(0.5)"/>
+            </g>
+ 
+            <!-- Book 1 floating -->
+            <g style="animation: bookFloat 4s ease-in-out infinite">
+              <rect x="40" y="150" width="90" height="112" rx="8" fill="#FF7043"/>
+              <rect x="48" y="158" width="74" height="96" rx="4" fill="#FFCCBC"/>
+              <!-- Lines in book -->
+              <rect x="54" y="170" width="62" height="6" rx="3" fill="#FF7043" opacity="0.5"/>
+              <rect x="54" y="182" width="52" height="6" rx="3" fill="#FF7043" opacity="0.4"/>
+              <rect x="54" y="194" width="58" height="6" rx="3" fill="#FF7043" opacity="0.4"/>
+              <rect x="54" y="206" width="48" height="6" rx="3" fill="#FF7043" opacity="0.3"/>
+              <rect x="54" y="218" width="55" height="6" rx="3" fill="#FF7043" opacity="0.3"/>
+              <!-- Star doodle in book -->
+              <polygon points="85,235 88,244 98,244 90,249 93,258 85,253 77,258 80,249 72,244 82,244" fill="#FFD93D" opacity="0.8"/>
+            </g>
+ 
+            <!-- Book 2 -->
+            <g style="animation: bookFloat 5s ease-in-out infinite 1s">
+              <rect x="270" y="170" width="80" height="100" rx="8" fill="#4CAF50"/>
+              <rect x="278" y="178" width="64" height="84" rx="4" fill="#C8E6C9"/>
+              <rect x="284" y="190" width="52" height="5" rx="2" fill="#4CAF50" opacity="0.5"/>
+              <rect x="284" y="200" width="44" height="5" rx="2" fill="#4CAF50" opacity="0.4"/>
+              <rect x="284" y="210" width="48" height="5" rx="2" fill="#4CAF50" opacity="0.4"/>
+              <text x="310" y="245" font-size="20" text-anchor="middle">🌍</text>
+            </g>
+ 
+            <!-- ROCKET main -->
+            <g class="rocket-svg" style="transform-origin:200px 280px">
+              <!-- Flame -->
+              <g style="animation: flameAnim 0.3s ease-in-out infinite alternate">
+                <ellipse cx="200" cy="360" rx="16" ry="28" fill="#FF9F1C" opacity="0.9"/>
+                <ellipse cx="200" cy="368" rx="10" ry="20" fill="#FFD93D" opacity="0.9"/>
+                <ellipse cx="194" cy="370" rx="6" ry="14" fill="white" opacity="0.6"/>
+              </g>
+              <!-- Smoke puffs -->
+              <circle cx="186" cy="375" r="12" fill="rgba(200,200,200,0.4)" style="animation: smokeAnim 1s ease-out infinite 0.2s"/>
+              <circle cx="214" cy="378" r="10" fill="rgba(200,200,200,0.4)" style="animation: smokeAnim 1s ease-out infinite 0.5s"/>
+              <!-- Rocket body -->
+              <path d="M168,300 Q168,180 200,140 Q232,180 232,300 Z" fill="#E8EAF6"/>
+              <path d="M168,300 Q168,180 200,140 Q232,180 232,300 Z" fill="none" stroke="#5C6BC0" stroke-width="3"/>
+              <!-- Rocket tip -->
+              <path d="M185,145 Q200,100 215,145" fill="#FF6B9D"/>
+              <!-- Window -->
+              <circle cx="200" cy="230" r="24" fill="#87CEEB" stroke="#5C6BC0" stroke-width="3"/>
+              <circle cx="200" cy="230" r="18" fill="#B3E5FC"/>
+              <!-- Child face in rocket -->
+              <circle cx="200" cy="230" r="14" fill="#FFE0B2"/>
+              <circle cx="196" cy="228" r="2.5" fill="#333"/>
+              <circle cx="204" cy="228" r="2.5" fill="#333"/>
+              <path d="M196,234 Q200,238 204,234" stroke="#E64A19" stroke-width="1.5" fill="none"/>
+              <!-- Astronaut helmet gleam -->
+              <circle cx="208" cy="223" r="5" fill="white" opacity="0.4"/>
+              <!-- Fins -->
+              <path d="M168,290 L148,330 L168,320 Z" fill="#5C6BC0"/>
+              <path d="M232,290 L252,330 L232,320 Z" fill="#5C6BC0"/>
+              <!-- Stars decoration on rocket -->
+              <polygon points="190,165 192,171 198,171 193,175 195,181 190,177 185,181 187,175 182,171 188,171" fill="#FFD93D" opacity="0.8"/>
+            </g>
+ 
+            <!-- Scattered stars around -->
+            <circle cx="80" cy="80" r="3" fill="#FFD93D"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="340" cy="100" r="4" fill="#FF6B9D"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.5s" begin="0.5s" repeatCount="indefinite"/></circle>
+            <circle cx="60" cy="280" r="3" fill="#B388FF"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="1s" repeatCount="indefinite"/></circle>
+            <circle cx="360" cy="310" r="5" fill="#FFD93D"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="0.3s" repeatCount="indefinite"/></circle>
+            <polygon points="120,320 123,330 133,330 125,336 128,346 120,340 112,346 115,336 107,330 117,330" fill="#FFD93D" opacity="0.6"/>
+            <polygon points="300,60 303,70 313,70 305,76 308,86 300,80 292,86 295,76 287,70 297,70" fill="#FF6B9D" opacity="0.6"/>
+          </svg>
+        </div>
+ 
+        <style>
+          @keyframes bookFloat { 0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-12px) rotate(2deg);} }
+          @keyframes flameAnim { from{transform:scaleX(0.9) scaleY(1);}to{transform:scaleX(1.1) scaleY(1.15);} }
+          @keyframes smokeAnim { 0%{transform:translate(0,0) scale(1);opacity:0.4;}100%{transform:translate(0,-40px) scale(2.5);opacity:0;} }
+        </style>
+      </div>
+ 
+      <div class="learn-text section-reveal">
+        <div class="section-eyebrow eyebrow-blue">🚀 World-Class Learning</div>
+        <h2 class="section-title" style="color:#1A237E">Where<br><span style="color:#2196F3">Curiosity</span><br>Becomes Knowledge</h2>
+        <p class="section-sub" style="color:var(--text-mid)">Our magical curriculum ignites a lifelong love of learning. Every lesson is a new adventure that builds your child's confidence, creativity, and core skills.</p>
+ 
+        <div style="margin-top:32px">
+          <div class="learn-card section-reveal">
+            <div class="learn-icon" style="background:#E3F2FD">📚</div>
+            <div>
+              <div class="learn-card-title">Reading & Storytelling</div>
+              <div class="learn-card-desc">Interactive stories, phonics magic, and a lifelong love for words — from picture books to big adventures.</div>
+            </div>
+          </div>
+          <div class="learn-card section-reveal" style="transition-delay:0.1s">
+            <div class="learn-icon" style="background:#F3E5F5">🔢</div>
+            <div>
+              <div class="learn-card-title">Math Through Play</div>
+              <div class="learn-card-desc">Numbers come alive through games, puzzles, and hands-on activities that make math a joy, not a chore.</div>
+            </div>
+          </div>
+          <div class="learn-card section-reveal" style="transition-delay:0.2s">
+            <div class="learn-icon" style="background:#E8F5E9">🔬</div>
+            <div>
+              <div class="learn-card-title">Science Wonders</div>
+              <div class="learn-card-desc">Mini scientists explore, experiment, and discover the world around them in our dedicated discovery lab.</div>
+            </div>
+          </div>
+          <div class="learn-card section-reveal" style="transition-delay:0.3s">
+            <div class="learn-icon" style="background:#FFF8E1">🌍</div>
+            <div>
+              <div class="learn-card-title">World Exploration</div>
+              <div class="learn-card-desc">Geography, cultures, languages — we raise global citizens with big hearts and curious minds.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Wave -->
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60" width="100%" style="display:block; background:#A8EDCF; margin-top:-1px">
+  <path d="M0,30 Q360,0 720,40 Q1080,70 1440,20 L1440,60 L0,60 Z" fill="#C5E8FF"/>
+</svg>
+ 
+<!-- ===== SECTION 3: PLAY ===== -->
+<section id="play">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom:16px" class="section-reveal">
+      <div class="section-eyebrow eyebrow-mint" style="display:inline-flex">🎡 Active & Joyful</div>
+      <h2 class="section-title" style="color:#1B5E20; margin-top:8px">Play is How<br>Children <span style="color:#4CAF50">Learn Best</span></h2>
+      <p class="section-sub" style="color:var(--text-mid); margin:0 auto">Our sprawling play spaces are thoughtfully designed to develop motor skills, social intelligence, and pure joy.</p>
+    </div>
+ 
+    <!-- Animated playground scene -->
+    <div class="play-scene section-reveal">
+      <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <!-- Sky gradient in scene -->
+        <defs>
+          <linearGradient id="playsky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B3E5FC"/>
+            <stop offset="100%" stop-color="#A8EDCF"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="480" fill="url(#playsky)"/>
+ 
+        <!-- Ground -->
+        <path d="M0,380 Q225,360 450,380 Q675,400 900,370 L900,480 L0,480 Z" fill="#8BC34A"/>
+        <path d="M0,400 Q225,385 450,400 Q675,415 900,390 L900,480 L0,480 Z" fill="#7BC67E"/>
+        <!-- Rubber flooring under play area -->
+        <rect x="150" y="370" width="600" height="35" rx="12" fill="#FF8A65" opacity="0.5"/>
+ 
+        <!-- SWING SET -->
+        <g>
+          <!-- Frame -->
+          <line x1="200" y1="100" x2="160" y2="360" stroke="#8D6E63" stroke-width="10" stroke-linecap="round"/>
+          <line x1="400" y1="100" x2="440" y2="360" stroke="#8D6E63" stroke-width="10" stroke-linecap="round"/>
+          <line x1="200" y1="100" x2="400" y2="100" stroke="#8D6E63" stroke-width="12" stroke-linecap="round"/>
+ 
+          <!-- Top bar decoration -->
+          <rect x="190" y="90" width="220" height="22" rx="11" fill="#FF7043"/>
+ 
+          <!-- Swing 1 -->
+          <g class="swing-rope" style="transform-origin:250px 100px">
+            <line x1="250" y1="100" x2="250" y2="260" stroke="#FF9F1C" stroke-width="4"/>
+            <line x1="280" y1="100" x2="280" y2="260" stroke="#FF9F1C" stroke-width="4"/>
+            <rect x="235" y="255" width="60" height="14" rx="7" fill="#FF6B9D"/>
+            <!-- Child on swing -->
+            <circle cx="265" cy="235" r="20" fill="#FFCCBC"/>
+            <!-- Hair -->
+            <path d="M245,228 Q265,214 285,228" fill="#5D4037"/>
+            <!-- Face -->
+            <circle cx="258" cy="232" r="3" fill="#333"/>
+            <circle cx="272" cy="232" r="3" fill="#333"/>
+            <path d="M257,240 Q265,247 273,240" stroke="#E91E63" stroke-width="2" fill="none"/>
+            <!-- Body -->
+            <path d="M250,255 Q265,248 280,255 L285,295 L245,295 Z" fill="#2196F3"/>
+            <!-- Legs kicking -->
+            <path d="M252,295 Q240,310 230,305" stroke="#FFCCBC" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M278,295 Q290,310 300,305" stroke="#FFCCBC" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <!-- Arms holding ropes -->
+            <path d="M252,258 Q243,248 242,238" stroke="#FFCCBC" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M278,258 Q287,248 288,238" stroke="#FFCCBC" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+ 
+          <!-- Swing 2 - empty, swaying -->
+          <g class="swing-rope-2" style="transform-origin:350px 100px">
+            <line x1="340" y1="100" x2="340" y2="270" stroke="#B388FF" stroke-width="4"/>
+            <line x1="370" y1="100" x2="370" y2="270" stroke="#B388FF" stroke-width="4"/>
+            <rect x="325" y="265" width="60" height="14" rx="7" fill="#B388FF"/>
+          </g>
+        </g>
+ 
+        <!-- SLIDE -->
+        <g>
+          <!-- Platform -->
+          <rect x="550" y="130" width="100" height="120" rx="8" fill="#FF7043"/>
+          <rect x="546" y="125" width="108" height="16" rx="8" fill="#F4511E"/>
+          <!-- Ladder -->
+          <line x1="560" y1="250" x2="540" y2="380" stroke="#795548" stroke-width="8" stroke-linecap="round"/>
+          <line x1="600" y1="250" x2="580" y2="380" stroke="#795548" stroke-width="8" stroke-linecap="round"/>
+          <line x1="543" y1="285" x2="583" y2="285" stroke="#795548" stroke-width="5"/>
+          <line x1="537" y1="315" x2="577" y2="315" stroke="#795548" stroke-width="5"/>
+          <line x1="531" y1="345" x2="571" y2="345" stroke="#795548" stroke-width="5"/>
+          <!-- Slide path -->
+          <path d="M650,135 Q720,200 780,370" stroke="#FFD93D" stroke-width="28" fill="none" stroke-linecap="round"/>
+          <path d="M650,135 Q720,200 780,370" stroke="#FFF9C4" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <!-- Side rails of slide -->
+          <path d="M638,133 Q708,198 768,368" stroke="#FF9F1C" stroke-width="6" fill="none"/>
+          <path d="M662,137 Q732,202 792,372" stroke="#FF9F1C" stroke-width="6" fill="none"/>
+          <!-- Child sliding down -->
+          <g class="slide-child">
+            <circle cx="698" cy="232" r="18" fill="#FFE0B2"/>
+            <path d="M680,226 Q698,212 716,226" fill="#FF5722"/>
+            <!-- Eyes + smile -->
+            <circle cx="692" cy="229" r="2.5" fill="#333"/>
+            <circle cx="704" cy="229" r="2.5" fill="#333"/>
+            <path d="M691,236 Q698,242 705,236" stroke="#E64A19" stroke-width="2" fill="none"/>
+            <!-- Body -->
+            <path d="M685,250 Q698,244 711,250 L714,280 L682,280 Z" fill="#9C27B0"/>
+            <!-- Arm up in excitement -->
+            <path d="M685,254 Q672,240 668,225" stroke="#FFE0B2" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <circle cx="667" cy="222" r="6" fill="#FFE0B2"/>
+          </g>
+ 
+          <!-- Stars on platform -->
+          <text x="600" y="185" font-size="22" text-anchor="middle">⭐</text>
+          <!-- Window on platform -->
+          <circle cx="600" cy="170" r="18" fill="#87CEEB" stroke="white" stroke-width="3"/>
+          <circle cx="597" cy="167" r="5" fill="white" opacity="0.5"/>
+        </g>
+ 
+        <!-- BOUNCING BALL -->
+        <g class="bounce-ball" style="transform-origin:450px 370px">
+          <circle cx="450" cy="355" r="30" fill="#FF6B9D"/>
+          <circle cx="440" cy="340" r="10" fill="rgba(255,255,255,0.4)"/>
+          <path d="M432,355 Q450,372 468,355" stroke="rgba(255,255,255,0.5)" stroke-width="3" fill="none"/>
+        </g>
+        <!-- Ball shadow -->
+        <ellipse cx="450" cy="385" rx="24" ry="8" fill="rgba(0,0,0,0.15)">
+          <animate attributeName="rx" values="24;8;24" dur="1.5s" repeatCount="indefinite"/>
+        </ellipse>
+ 
+        <!-- DECORATIVE ELEMENTS -->
+        <!-- Mushroom 1 -->
+        <g>
+          <ellipse cx="100" cy="380" rx="28" ry="14" fill="#FFCDD2"/>
+          <rect x="94" y="365" width="12" height="22" rx="4" fill="#EFEBE9"/>
+          <ellipse cx="100" cy="366" rx="26" ry="16" fill="#F44336"/>
+          <circle cx="93" cy="360" r="4" fill="white"/>
+          <circle cx="106" cy="358" r="3" fill="white"/>
+          <circle cx="100" cy="368" r="3.5" fill="white"/>
+        </g>
+        <!-- Mushroom 2 small -->
+        <g>
+          <rect x="834" y="366" width="8" height="16" rx="3" fill="#EFEBE9"/>
+          <ellipse cx="838" cy="368" rx="18" ry="11" fill="#FF7043"/>
+          <circle cx="832" cy="363" r="3" fill="white"/>
+          <circle cx="843" cy="361" r="2.5" fill="white"/>
+        </g>
+ 
+        <!-- Clouds in scene -->
+        <g opacity="0.8">
+          <ellipse cx="100" cy="60" rx="55" ry="22" fill="white"/>
+          <circle cx="72" cy="50" r="22" fill="white"/>
+          <circle cx="108" cy="44" r="28" fill="white"/>
+          <circle cx="144" cy="50" r="18" fill="white"/>
+        </g>
+        <g opacity="0.7">
+          <ellipse cx="800" cy="50" rx="50" ry="20" fill="white"/>
+          <circle cx="772" cy="42" rx="20" ry="20" fill="white"/>
+          <circle cx="806" cy="36" r="24" fill="white"/>
+          <circle cx="840" cy="42" r="16" fill="white"/>
+        </g>
+ 
+        <!-- Flying birds in scene -->
+        <g style="animation: birdFly 12s linear infinite">
+          <path d="M100,90 Q110,82 120,90" stroke="#555" stroke-width="2.5" fill="none"/>
+          <path d="M135,80 Q145,72 155,80" stroke="#555" stroke-width="2" fill="none"/>
+        </g>
+ 
+        <!-- Rainbow in scene small -->
+        <path d="M60,200 Q200,80 340,200" fill="none" stroke="#FF0000" stroke-width="5" opacity="0.4"/>
+        <path d="M70,200 Q200,95 330,200" fill="none" stroke="#FFD93D" stroke-width="5" opacity="0.4"/>
+        <path d="M80,200 Q200,110 320,200" fill="none" stroke="#4CAF50" stroke-width="5" opacity="0.4"/>
+        <path d="M90,200 Q200,125 310,200" fill="none" stroke="#2196F3" stroke-width="5" opacity="0.4"/>
+      </svg>
+    </div>
+ 
+    <div class="play-cards">
+      <div class="play-card section-reveal">
+        <span class="play-icon">🛝</span>
+        <div class="play-card-title">Outdoor Adventure Zone</div>
+        <div class="play-card-desc">Our magical outdoor playground features safe, age-appropriate equipment that challenges growing bodies and builds confidence.</div>
+      </div>
+      <div class="play-card section-reveal" style="transition-delay:0.15s">
+        <span class="play-icon">🧩</span>
+        <div class="play-card-title">Creative Play Centre</div>
+        <div class="play-card-desc">Blocks, puzzles, dramatic play costumes, and building stations that develop problem-solving and imagination every single day.</div>
+      </div>
+      <div class="play-card section-reveal" style="transition-delay:0.3s">
+        <span class="play-icon">🎭</span>
+        <div class="play-card-title">Music & Movement</div>
+        <div class="play-card-desc">Dance, rhythm, instruments, and theatrical play build coordination, confidence, emotional intelligence, and pure happiness.</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Wave -->
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60" width="100%" style="display:block; background:#FFF0D4; margin-top:-1px">
+  <path d="M0,20 Q360,60 720,20 Q1080,-10 1440,40 L1440,60 L0,60 Z" fill="#A8EDCF"/>
+</svg>
+ 
+<!-- ===== SECTION 4: CREATE ===== -->
+<section id="create">
+  <div class="section-inner">
+    <div class="create-layout">
+      <div class="section-reveal">
+        <div class="section-eyebrow eyebrow-coral">🎨 Creativity Unleashed</div>
+        <h2 class="section-title" style="color:#BF360C">Every Child is<br>a Born <span style="color:#FF6B9D">Artist</span></h2>
+        <p class="section-sub" style="color:var(--text-mid)">We nurture creativity through art, music, drama, and hands-on making. Your child's imagination has no limits here.</p>
+ 
+        <div class="activity-grid" style="margin-top:28px">
+          <div class="activity-item section-reveal">
+            <div class="activity-emoji">🖌️</div>
+            <div class="activity-name">Painting Studio</div>
+            <div class="activity-desc">Watercolors, finger paints, canvas — every child becomes Picasso</div>
+          </div>
+          <div class="activity-item section-reveal" style="transition-delay:0.1s">
+            <div class="activity-emoji">🎵</div>
+            <div class="activity-name">Music Room</div>
+            <div class="activity-desc">Keyboards, drums, singing circles and rhythm workshops</div>
+          </div>
+          <div class="activity-item section-reveal" style="transition-delay:0.2s">
+            <div class="activity-emoji">🏺</div>
+            <div class="activity-name">Clay & Sculpture</div>
+            <div class="activity-desc">Little hands shape amazing things in our pottery studio</div>
+          </div>
+          <div class="activity-item section-reveal" style="transition-delay:0.3s">
+            <div class="activity-emoji">📸</div>
+            <div class="activity-name">Digital Arts</div>
+            <div class="activity-desc">Age-appropriate tech exploration and digital storytelling</div>
+          </div>
+          <div class="activity-item section-reveal" style="transition-delay:0.1s">
+            <div class="activity-emoji">🎭</div>
+            <div class="activity-name">Drama & Theatre</div>
+            <div class="activity-desc">Puppets, costumes, stagecraft and storytelling performances</div>
+          </div>
+          <div class="activity-item section-reveal" style="transition-delay:0.2s">
+            <div class="activity-emoji">✂️</div>
+            <div class="activity-name">Crafts & Making</div>
+            <div class="activity-desc">Paper folding, weaving, collage — hands that make, minds that grow</div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="paint-canvas section-reveal">
+        <!-- Paint splats -->
+        <div class="splat splat-1"></div>
+        <div class="splat splat-2"></div>
+        <div class="splat splat-3"></div>
+        <div class="splat splat-4"></div>
+        <div class="splat splat-5"></div>
+ 
+        <svg viewBox="0 0 440 520" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <!-- Easel -->
+          <line x1="80" y1="60" x2="40" y2="480" stroke="#8D6E63" stroke-width="10" stroke-linecap="round"/>
+          <line x1="360" y1="60" x2="400" y2="480" stroke="#8D6E63" stroke-width="10" stroke-linecap="round"/>
+          <line x1="150" y1="360" x2="290" y2="360" stroke="#8D6E63" stroke-width="8"/>
+          <line x1="100" y1="220" x2="340" y2="220" stroke="#8D6E63" stroke-width="8"/>
+          <line x1="80" y1="60" x2="360" y2="60" stroke="#5D4037" stroke-width="6"/>
+ 
+          <!-- Canvas on easel -->
+          <rect x="90" y="65" width="260" height="280" rx="6" fill="white" stroke="#D7CCC8" stroke-width="3"/>
+          <!-- Colorful painting on canvas -->
+          <!-- Sky in painting -->
+          <rect x="95" y="70" width="250" height="130" rx="4" fill="#87CEEB"/>
+          <!-- Sun painting -->
+          <circle cx="160" cy="110" r="30" fill="#FFD93D"/>
+          <g opacity="0.8">
+            <line x1="160" y1="72" x2="160" y2="64" stroke="#FFD93D" stroke-width="4"/>
+            <line x1="160" y1="148" x2="160" y2="156" stroke="#FFD93D" stroke-width="4"/>
+            <line x1="122" y1="110" x2="114" y2="110" stroke="#FFD93D" stroke-width="4"/>
+            <line x1="198" y1="110" x2="206" y2="110" stroke="#FFD93D" stroke-width="4"/>
+          </g>
+          <!-- Rainbow in painting -->
+          <path d="M105,195 Q220,110 335,195" fill="none" stroke="#FF0000" stroke-width="7"/>
+          <path d="M112,195 Q220,120 328,195" fill="none" stroke="#FF9900" stroke-width="7"/>
+          <path d="M119,195 Q220,130 321,195" fill="none" stroke="#FFD93D" stroke-width="7"/>
+          <path d="M126,195 Q220,145 314,195" fill="none" stroke="#4CAF50" stroke-width="7"/>
+          <path d="M133,195 Q220,160 307,195" fill="none" stroke="#2196F3" stroke-width="7"/>
+          <!-- Clouds in painting -->
+          <ellipse cx="280" cy="100" rx="32" ry="16" fill="white"/>
+          <circle cx="258" cy="93" r="16" fill="white"/>
+          <circle cx="294" cy="88" r="20" fill="white"/>
+          <circle cx="320" cy="94" r="14" fill="white"/>
+          <!-- Ground in painting -->
+          <rect x="95" y="200" width="250" height="75" rx="4" fill="#8BC34A"/>
+          <!-- House in painting -->
+          <rect x="170" y="200" width="100" height="65" fill="#FFCCBC"/>
+          <polygon points="160,205 220,165 280,205" fill="#FF7043"/>
+          <rect x="200" y="228" width="40" height="37" rx="3" fill="#8D6E63"/>
+          <rect x="177" y="213" width="25" height="22" rx="4" fill="#87CEEB"/>
+          <rect x="238" y="213" width="25" height="22" rx="4" fill="#87CEEB"/>
+ 
+          <!-- Color palette at bottom of canvas -->
+          <rect x="90" y="315" width="260" height="30" rx="6" fill="#EFEBE9"/>
+          <circle cx="116" cy="330" r="10" fill="#FF6B9D"/>
+          <circle cx="140" cy="330" r="10" fill="#FF9F1C"/>
+          <circle cx="164" cy="330" r="10" fill="#FFD93D"/>
+          <circle cx="188" cy="330" r="10" fill="#4CAF50"/>
+          <circle cx="212" cy="330" r="10" fill="#2196F3"/>
+          <circle cx="236" cy="330" r="10" fill="#B388FF"/>
+          <circle cx="260" cy="330" r="10" fill="#FF6B9D"/>
+          <circle cx="284" cy="330" r="10" fill="#FF7043"/>
+          <circle cx="308" cy="330" r="10" fill="#795548"/>
+          <circle cx="332" cy="330" r="10" fill="#333333"/>
+ 
+          <!-- Paintbrush -->
+          <g style="transform:rotate(-20deg); transform-origin:160px 430px; animation:brushMove 3s ease-in-out infinite">
+            <rect x="148" y="340" width="12" height="80" rx="5" fill="#8D6E63"/>
+            <rect x="148" y="416" width="12" height="20" rx="2" fill="#B0BEC5"/>
+            <path d="M148,436 Q154,450 160,436" fill="#FF6B9D"/>
+          </g>
+ 
+          <!-- Child painting - peeking over easel -->
+          <g style="animation: childPeek 3s ease-in-out infinite">
+            <circle cx="330" cy="390" r="32" fill="#FFCCBC"/>
+            <path d="M298,380 Q330,358 362,380" fill="#FF8F00"/>
+            <circle cx="318" cy="386" r="4.5" fill="#333"/>
+            <circle cx="342" cy="386" r="4.5" fill="#333"/>
+            <circle cx="320" cy="385" r="1.8" fill="white"/>
+            <circle cx="344" cy="385" r="1.8" fill="white"/>
+            <path d="M316,398 Q330,408 344,398" stroke="#E91E63" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Paint on face -->
+            <ellipse cx="314" cy="393" rx="5" ry="3" fill="#4CAF50" opacity="0.7" transform="rotate(-15 314 393)"/>
+            <ellipse cx="348" cy="394" rx="4" ry="3" fill="#2196F3" opacity="0.7" transform="rotate(10 348 394)"/>
+          </g>
+          <style>
+            @keyframes brushMove { 0%,100%{transform:rotate(-20deg)translate(0,0);}50%{transform:rotate(-25deg)translate(5px,-10px);} }
+            @keyframes childPeek { 0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);} }
+          </style>
+ 
+          <!-- Paint drops animated -->
+          <circle cx="95" cy="350" r="5" fill="#FF6B9D" style="animation:dropFall 2s ease-in infinite"/>
+          <circle cx="350" cy="380" r="4" fill="#2196F3" style="animation:dropFall 2.5s ease-in infinite 0.8s"/>
+          <style>
+            @keyframes dropFall { 0%{transform:translateY(-10px);opacity:0;}50%{opacity:1;}100%{transform:translateY(100px);opacity:0;} }
+          </style>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Wave -->
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60" width="100%" style="display:block; background:#E8F5E9; margin-top:-1px">
+  <path d="M0,40 Q360,10 720,40 Q1080,70 1440,20 L1440,60 L0,60 Z" fill="#FFE8F5"/>
+</svg>
+ 
+<!-- ===== SECTION 5: GROW ===== -->
+<section id="grow">
+  <div class="section-inner">
+    <div style="text-align:center" class="section-reveal">
+      <div class="section-eyebrow eyebrow-mint" style="display:inline-flex">🌱 Whole Child Development</div>
+      <h2 class="section-title" style="color:#1B5E20; margin-top:8px">We Help Little Ones <span style="color:#4CAF50">Blossom</span></h2>
+      <p class="section-sub" style="color:var(--text-mid); margin:0 auto">Like a garden, every child grows at their own pace. We nurture every aspect of your child's development with love and expertise.</p>
+    </div>
+ 
+    <!-- Grow animation scene -->
+    <div class="grow-scene" id="growScene">
+      <svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A5D6A7"/>
+            <stop offset="100%" stop-color="#66BB6A"/>
+          </linearGradient>
+        </defs>
+        <!-- Ground -->
+        <ellipse cx="430" cy="390" rx="420" ry="30" fill="url(#groundGrad)"/>
+        <rect x="10" y="380" width="840" height="30" rx="0" fill="#66BB6A"/>
+ 
+        <!-- FLOWER 1 - daisy -->
+        <g id="plant1" class="plant-grow" style="transform-origin:100px 380px">
+          <rect x="96" y="260" width="8" height="120" rx="4" fill="#4CAF50"/>
+          <path d="M100,300 Q80,280 70,260" stroke="#4CAF50" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="68" cy="258" rx="18" ry="10" fill="#66BB6A" transform="rotate(-20 68 258)"/>
+          <path d="M100,330 Q120,310 130,290" stroke="#4CAF50" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="132" cy="288" rx="18" ry="10" fill="#66BB6A" transform="rotate(20 132 288)"/>
+          <g class="flower-bloom" style="transform-origin:100px 256px" id="flower1">
+            <circle cx="100" cy="256" r="6" fill="#FFD93D"/>
+            <circle cx="100" cy="240" r="8" fill="#FF6B9D"/>
+            <circle cx="114" cy="248" r="8" fill="#FF6B9D"/>
+            <circle cx="114" cy="264" r="8" fill="#FF6B9D"/>
+            <circle cx="100" cy="272" r="8" fill="#FF6B9D"/>
+            <circle cx="86" cy="264" r="8" fill="#FF6B9D"/>
+            <circle cx="86" cy="248" r="8" fill="#FF6B9D"/>
+          </g>
+        </g>
+ 
+        <!-- FLOWER 2 - sunflower -->
+        <g id="plant2" class="plant-grow" style="transform-origin:200px 380px">
+          <rect x="196" y="220" width="8" height="160" rx="4" fill="#558B2F"/>
+          <path d="M200,280 Q175,260 160,240" stroke="#558B2F" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="157" cy="237" rx="20" ry="11" fill="#7CB342" transform="rotate(-25 157 237)"/>
+          <path d="M200,310 Q225,290 240,268" stroke="#558B2F" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="242" cy="265" rx="20" ry="11" fill="#7CB342" transform="rotate(25 242 265)"/>
+          <g class="flower-bloom" style="transform-origin:200px 216px" id="flower2">
+            <circle cx="200" cy="216" r="22" fill="#1A237E" opacity="0.15"/>
+            <circle cx="200" cy="196" r="12" fill="#FFD93D"/>
+            <circle cx="214" cy="202" r="12" fill="#FFD93D"/>
+            <circle cx="220" cy="216" r="12" fill="#FFD93D"/>
+            <circle cx="214" cy="230" r="12" fill="#FFD93D"/>
+            <circle cx="200" cy="236" r="12" fill="#FFD93D"/>
+            <circle cx="186" cy="230" r="12" fill="#FFD93D"/>
+            <circle cx="180" cy="216" r="12" fill="#FFD93D"/>
+            <circle cx="186" cy="202" r="12" fill="#FFD93D"/>
+            <circle cx="200" cy="216" r="18" fill="#795548"/>
+            <circle cx="195" cy="211" r="3" fill="#FF9F1C"/>
+            <circle cx="205" cy="211" r="3" fill="#FF9F1C"/>
+            <circle cx="200" cy="221" r="3" fill="#FF9F1C"/>
+            <circle cx="208" cy="218" r="2" fill="#FF9F1C"/>
+            <circle cx="192" cy="218" r="2" fill="#FF9F1C"/>
+          </g>
+        </g>
+ 
+        <!-- BIG TREE in center -->
+        <g id="plant3" class="plant-grow" style="transform-origin:430px 380px">
+          <rect x="416" y="200" width="28" height="180" rx="8" fill="#5D4037"/>
+          <!-- Bark lines -->
+          <path d="M420,280 Q426,270 432,280 Q438,290 430,295" stroke="#4E342E" stroke-width="2" fill="none" opacity="0.5"/>
+          <path d="M418,330 Q425,318 434,326" stroke="#4E342E" stroke-width="2" fill="none" opacity="0.5"/>
+          <!-- Branches -->
+          <path d="M430,240 Q400,210 380,190" stroke="#5D4037" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M430,250 Q460,220 480,200" stroke="#5D4037" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M430,270 Q395,250 370,240" stroke="#5D4037" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M430,270 Q465,250 490,240" stroke="#5D4037" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <g class="flower-bloom" style="transform-origin:430px 160px" id="flower3">
+            <ellipse cx="430" cy="100" rx="90" ry="75" fill="#2E7D32"/>
+            <ellipse cx="400" cy="120" rx="70" ry="60" fill="#388E3C"/>
+            <ellipse cx="460" cy="120" rx="70" ry="60" fill="#388E3C"/>
+            <ellipse cx="430" cy="80" rx="75" ry="65" fill="#43A047"/>
+            <ellipse cx="410" cy="100" rx="55" ry="50" fill="#4CAF50"/>
+            <ellipse cx="450" cy="100" rx="55" ry="50" fill="#4CAF50"/>
+            <ellipse cx="430" cy="75" rx="60" ry="55" fill="#66BB6A"/>
+            <!-- Fruit/apples on tree -->
+            <circle cx="395" cy="95" r="12" fill="#F44336"/>
+            <circle cx="465" cy="90" r="10" fill="#F44336"/>
+            <circle cx="440" cy="65" r="11" fill="#FF9800"/>
+            <path d="M395,84 Q398,78 402,82" stroke="#4CAF50" stroke-width="2" fill="none"/>
+            <path d="M465,80 Q468,74 472,78" stroke="#4CAF50" stroke-width="2" fill="none"/>
+            <!-- Nest -->
+            <ellipse cx="380" cy="150" rx="18" ry="10" fill="#8D6E63"/>
+            <circle cx="375" cy="147" r="7" fill="#FFEB3B"/>
+            <circle cx="385" cy="148" r="6" fill="#81D4FA"/>
+          </g>
+        </g>
+ 
+        <!-- FLOWER 4 - tulip -->
+        <g id="plant4" class="plant-grow" style="transform-origin:650px 380px">
+          <rect x="646" y="240" width="8" height="140" rx="4" fill="#4CAF50"/>
+          <path d="M650,290 Q625,270 610,250" stroke="#4CAF50" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="607" cy="248" rx="18" ry="10" fill="#66BB6A" transform="rotate(-20 607 248)"/>
+          <g class="flower-bloom" style="transform-origin:650px 236px" id="flower4">
+            <path d="M630,240 Q650,200 670,240 Q670,260 650,265 Q630,260 630,240 Z" fill="#B388FF"/>
+            <path d="M635,238 Q650,205 665,238" fill="#CE93D8" opacity="0.7"/>
+            <!-- Stamens -->
+            <line x1="650" y1="252" x2="645" y2="236" stroke="#FFD93D" stroke-width="2"/>
+            <line x1="650" y1="252" x2="655" y2="234" stroke="#FFD93D" stroke-width="2"/>
+            <circle cx="645" cy="234" r="3" fill="#FFD93D"/>
+            <circle cx="655" cy="232" r="3" fill="#FFD93D"/>
+          </g>
+        </g>
+ 
+        <!-- FLOWER 5 - small wildflower -->
+        <g id="plant5" class="plant-grow" style="transform-origin:760px 380px">
+          <rect x="757" y="290" width="6" height="90" rx="3" fill="#558B2F"/>
+          <path d="M760,320 Q744,308 738,294" stroke="#558B2F" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="736" cy="292" rx="14" ry="8" fill="#7CB342" transform="rotate(-20 736 292)"/>
+          <g class="flower-bloom" style="transform-origin:760px 286px" id="flower5">
+            <circle cx="760" cy="286" r="5" fill="#FF9F1C"/>
+            <circle cx="760" cy="274" r="6" fill="#FF6B9D"/>
+            <circle cx="770" cy="279" r="6" fill="#FF6B9D"/>
+            <circle cx="770" cy="291" r="6" fill="#FF6B9D"/>
+            <circle cx="760" cy="298" r="6" fill="#FF6B9D"/>
+            <circle cx="750" cy="291" r="6" fill="#FF6B9D"/>
+            <circle cx="750" cy="279" r="6" fill="#FF6B9D"/>
+          </g>
+        </g>
+ 
+        <!-- BUTTERFLY scene -->
+        <g style="animation:butterflyFly1 10s ease-in-out infinite">
+          <g class="butterfly-wing"><ellipse cx="320" cy="200" rx="16" ry="20" fill="#FF6B9D" opacity="0.8"/><ellipse cx="320" cy="218" rx="12" ry="12" fill="#FF8B64" opacity="0.7"/></g>
+          <g class="butterfly-wing" style="transform-origin:right center"><ellipse cx="352" cy="200" rx="16" ry="20" fill="#FF6B9D" opacity="0.8"/><ellipse cx="352" cy="218" rx="12" ry="12" fill="#FF8B64" opacity="0.7"/></g>
+          <ellipse cx="336" cy="208" rx="3" ry="14" fill="#333"/>
+        </g>
+        <g style="animation:butterflyFly2 14s ease-in-out infinite 3s">
+          <g class="butterfly-wing"><ellipse cx="540" cy="170" rx="14" ry="18" fill="#B388FF" opacity="0.8"/></g>
+          <g class="butterfly-wing" style="transform-origin:right center"><ellipse cx="568" cy="170" rx="14" ry="18" fill="#B388FF" opacity="0.8"/></g>
+          <ellipse cx="554" cy="176" rx="3" ry="12" fill="#333"/>
+        </g>
+ 
+        <!-- Grass blades -->
+        <g opacity="0.7">
+          <path d="M20,380 Q25,355 30,380" stroke="#4CAF50" stroke-width="3" fill="none"/>
+          <path d="M35,380 Q38,362 42,380" stroke="#66BB6A" stroke-width="2.5" fill="none"/>
+          <path d="M810,380 Q815,358 820,380" stroke="#4CAF50" stroke-width="3" fill="none"/>
+          <path d="M830,380 Q834,365 838,380" stroke="#66BB6A" stroke-width="2.5" fill="none"/>
+        </g>
+ 
+        <!-- Stars appearing near tree -->
+        <polygon points="500,120 503,130 514,130 505,136 508,146 500,140 492,146 495,136 486,130 497,130" fill="#FFD93D" style="animation:starTwinkle 2s ease-in-out infinite"/>
+        <polygon points="360,140 363,148 372,148 365,153 368,161 360,156 352,161 355,153 348,148 357,148" fill="#FF6B9D" style="animation:starTwinkle 2.5s ease-in-out infinite 0.5s"/>
+      </svg>
+    </div>
+ 
+    <div class="grow-cards">
+      <div class="grow-card section-reveal">
+        <div class="grow-card-icon">🧠</div>
+        <div class="grow-card-title">Cognitive Growth</div>
+        <div class="grow-card-desc">Critical thinking, memory, and problem-solving skills developed through play-based activities.</div>
+      </div>
+      <div class="grow-card section-reveal" style="transition-delay:0.1s">
+        <div class="grow-card-icon">💛</div>
+        <div class="grow-card-title">Emotional IQ</div>
+        <div class="grow-card-desc">We build confident, kind, and empathetic children ready for the world.</div>
+      </div>
+      <div class="grow-card section-reveal" style="transition-delay:0.2s">
+        <div class="grow-card-icon">🤝</div>
+        <div class="grow-card-title">Social Skills</div>
+        <div class="grow-card-desc">Teamwork, friendship, sharing and communication in a diverse community.</div>
+      </div>
+      <div class="grow-card section-reveal" style="transition-delay:0.3s">
+        <div class="grow-card-icon">🦾</div>
+        <div class="grow-card-title">Physical Strength</div>
+        <div class="grow-card-desc">Fine & gross motor development through movement, sports, and dance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Wave -->
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60" width="100%" style="display:block; background:#E3F2FD; margin-top:-1px">
+  <path d="M0,20 Q360,60 720,20 Q1080,-10 1440,40 L1440,60 L0,60 Z" fill="#C8E6C9"/>
+</svg>
+ 
+<!-- ===== SECTION 6: PARENTS ===== -->
+<section id="parents">
+  <div class="section-inner">
+    <div style="text-align:center" class="section-reveal">
+      <div class="section-eyebrow eyebrow-purple" style="display:inline-flex">💛 From Our Families</div>
+      <h2 class="section-title" style="color:#311B92; margin-top:8px">Parents <span style="color:#B388FF">Love</span> Wonderland</h2>
+      <p class="section-sub" style="color:var(--text-mid); margin:0 auto">Don't take our word for it — hear from the families whose children have blossomed in our magical care.</p>
+    </div>
+ 
+    <!-- Floating decorative elements -->
+    <div style="position:relative">
+      <div class="float-star" style="top:-20px;left:5%;animation-delay:0s">⭐</div>
+      <div class="float-star" style="top:30px;right:8%;animation-delay:1s;font-size:1.4rem">✨</div>
+      <div class="float-star" style="top:-10px;left:45%;animation-delay:2s">🌸</div>
+    </div>
+ 
+    <div class="testimonial-grid">
+      <div class="testimonial-card" id="t1">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">My shy little Maya has transformed completely. She now runs into school with a huge smile every morning, has made wonderful friends, and her reading has leapt ahead two levels. The teachers here are truly magical.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#FFE0B2">👩🏽</div>
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-role">Parent of Maya, Age 5</div>
+            <div class="stars-row">★★★★★</div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="testimonial-card" id="t2" style="transition-delay:0.15s">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">Best decision we ever made. Rohan has become so curious and creative — he comes home talking about science experiments, stories, and new friends. The curriculum is outstanding and the environment feels so safe and warm.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#E3F2FD">👨🏻</div>
+          <div>
+            <div class="author-name">Amit & Rekha Patel</div>
+            <div class="author-role">Parents of Rohan, Age 4</div>
+            <div class="stars-row">★★★★★</div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="testimonial-card" id="t3" style="transition-delay:0.3s">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">From day one the teachers understood Anika's personality and helped her grow in her own beautiful way. The communication with parents is excellent — I always know what she's learning and how she's doing. Truly exceptional.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#F3E5F5">👩🏾</div>
+          <div>
+            <div class="author-name">Sunita Krishnan</div>
+            <div class="author-role">Parent of Anika, Age 3</div>
+            <div class="stars-row">★★★★★</div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="testimonial-card" id="t4" style="transition-delay:0.15s">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">The facilities here are breathtaking — the art room, the outdoor playground, the reading corner. But what truly sets Wonderland apart is the love every teacher shows. Our son Arjun has never been happier.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#E8F5E9">👨🏼</div>
+          <div>
+            <div class="author-name">Rajesh Mehta</div>
+            <div class="author-role">Parent of Arjun, Age 6</div>
+            <div class="stars-row">★★★★★</div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="testimonial-card" id="t5" style="transition-delay:0.3s">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">Three children later and Wonderland keeps exceeding our expectations. The personalised approach to each child's unique learning style is something we haven't found anywhere else. Truly magical educators.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#FFF8E1">👩🏻</div>
+          <div>
+            <div class="author-name">Deepa & Kiran Nair</div>
+            <div class="author-role">Parents of 3 Wonderlanders</div>
+            <div class="stars-row">★★★★★</div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="testimonial-card" id="t6" style="transition-delay:0.45s">
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">Moving cities was scary for our daughter, but within a week at Wonderland she had friends, a new favourite teacher, and was bringing home the most beautiful artwork. This school is a gift to parents and children alike.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#FFEBEE">👩🏽</div>
+          <div>
+            <div class="author-name">Monica Gupta</div>
+            <div class="author-role">Parent of Zara, Age 5</div>
+            <div class="stars-row">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Awards row -->
+    <div style="margin-top:60px; text-align:center" class="section-reveal">
+      <p style="font-family:var(--font-body); color:var(--text-mid); margin-bottom:24px; font-size:0.9rem; text-transform:uppercase; letter-spacing:2px; font-weight:600">Recognised by</p>
+      <div style="display:flex; gap:32px; justify-content:center; flex-wrap:wrap; align-items:center">
+        <div style="background:white; border-radius:16px; padding:16px 28px; box-shadow:0 4px 20px rgba(0,0,0,0.07); font-family:var(--font-display); font-weight:700; color:var(--text-mid); font-size:0.9rem">🏆 Best Preschool 2024</div>
+        <div style="background:white; border-radius:16px; padding:16px 28px; box-shadow:0 4px 20px rgba(0,0,0,0.07); font-family:var(--font-display); font-weight:700; color:var(--text-mid); font-size:0.9rem">⭐ 5-Star NAEYC Accredited</div>
+        <div style="background:white; border-radius:16px; padding:16px 28px; box-shadow:0 4px 20px rgba(0,0,0,0.07); font-family:var(--font-display); font-weight:700; color:var(--text-mid); font-size:0.9rem">🌟 Top Rated School 2025</div>
+        <div style="background:white; border-radius:16px; padding:16px 28px; box-shadow:0 4px 20px rgba(0,0,0,0.07); font-family:var(--font-display); font-weight:700; color:var(--text-mid); font-size:0.9rem">💛 Parents Choice Award</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===== SECTION 7: CTA ===== -->
+<section id="join">
+  <div class="cta-bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+ 
+  <!-- Floating stars in CTA -->
+  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden" id="ctaStars"></div>
+ 
+  <div class="cta-content section-reveal">
+    <div class="cta-emoji-row">
+      <span>🌈</span><span>⭐</span><span>🚀</span><span>✨</span><span>🎉</span>
+    </div>
+    <h2 class="cta-title">Begin Your Child's<br>Magical Journey Today</h2>
+    <p class="cta-sub">Limited seats available for the 2025–26 academic year. Join 850+ happy families who chose Wonderland Academy — where every child's story becomes extraordinary.</p>
+ 
+    <div style="background:rgba(255,255,255,0.15); border-radius:24px; padding:28px; margin-bottom:36px; backdrop-filter:blur(10px); border:2px solid rgba(255,255,255,0.25)">
+      <p style="font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:white; margin-bottom:16px">🎁 Early Bird Benefits (Limited Time)</p>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center">
+        <div style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.9);font-family:var(--font-alt);font-size:0.9rem"><span>✅</span> Free School Bag & Stationery Kit</div>
+        <div style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.9);font-family:var(--font-alt);font-size:0.9rem"><span>✅</span> One Month Fee Waiver</div>
+        <div style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.9);font-family:var(--font-alt);font-size:0.9rem"><span>✅</span> Free Trial Week</div>
+        <div style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.9);font-family:var(--font-alt);font-size:0.9rem"><span>✅</span> Priority Campus Tour</div>
+      </div>
+    </div>
+ 
+    <div class="cta-buttons">
+      <a href="#" class="btn-magic btn-white">🎒 Enroll My Child</a>
+      <a href="#" class="btn-magic btn-outline">📞 Book a School Tour</a>
+    </div>
+ 
+    <p style="color:rgba(255,255,255,0.7); font-size:0.85rem; margin-top:24px; font-family:var(--font-alt)">
+      📍 123 Rainbow Road, Dream Park, Patna 800001 &nbsp;|&nbsp; 📞 +91 98765 43210 &nbsp;|&nbsp; ✉️ hello@wonderlandacademy.in
+    </p>
+  </div>
+</section>
+ 
+<!-- ===== FOOTER ===== -->
+<footer>
+  <svg class="footer-top-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" height="60" width="100%">
+    <path d="M0,30 Q360,60 720,20 Q1080,-10 1440,40 L1440,0 L0,0 Z" fill="#764ba2" opacity="0.5"/>
+  </svg>
+ 
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex; margin-bottom:12px">
+        <span class="nav-logo-star">⭐</span>
+        Wonderland Academy
+      </a>
+      <p class="footer-desc">Where every child's imagination takes flight. A magical preschool experience that blends joyful learning with nurturing care for children aged 2–8.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" title="Facebook">📘</a>
+        <a class="social-btn" href="#" title="Instagram">📸</a>
+        <a class="social-btn" href="#" title="YouTube">📺</a>
+        <a class="social-btn" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#learn">📚 Our Programs</a></li>
+        <li><a href="#play">🎡 Facilities</a></li>
+        <li><a href="#create">🎨 Activities</a></li>
+        <li><a href="#grow">🌱 Child Development</a></li>
+        <li><a href="#parents">💛 Parent Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Programs</div>
+      <ul class="footer-links">
+        <li><a href="#">🌸 Nursery (2–3 yrs)</a></li>
+        <li><a href="#">🌻 Junior KG (3–4 yrs)</a></li>
+        <li><a href="#">⭐ Senior KG (4–5 yrs)</a></li>
+        <li><a href="#">🚀 Grade 1–3</a></li>
+        <li><a href="#">🎨 After-School Club</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact Us</div>
+      <ul class="footer-links">
+        <li><a href="#">📍 123 Rainbow Road</a></li>
+        <li><a href="#">🏙 Dream Park, Patna</a></li>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">✉️ hello@wonderland.in</a></li>
+        <li><a href="#">⏰ Mon–Sat: 7am – 6pm</a></li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Wonderland Academy. Made with 💛 for little dreamers everywhere.</p>
+    <div style="display:flex; gap:20px">
+      <a href="#" style="color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.8rem; font-family:var(--font-alt)">Privacy Policy</a>
+      <a href="#" style="color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.8rem; font-family:var(--font-alt)">Terms of Use</a>
+      <a href="#" style="color:rgba(255,255,255,0.4); text-decoration:none; font-size:0.8rem; font-family:var(--font-alt)">Sitemap</a>
+    </div>
+  </div>
+</footer>
+ 
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ===== PRELOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const preloader = document.getElementById('preloader');
+    gsap.to(preloader, {
+      opacity: 0, duration: 0.8, ease: 'power2.inOut',
+      onComplete: () => { preloader.style.display = 'none'; initHero(); }
+    });
+  }, 2200);
+});
+ 
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+ 
+document.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  createMagicDot(mx, my);
+});
+ 
+function animTrail() {
+  tx += (mx - tx) * 0.15;
+  ty += (my - ty) * 0.15;
+  trail.style.left = tx + 'px';
+  trail.style.top = ty + 'px';
+  requestAnimationFrame(animTrail);
+}
+animTrail();
+ 
+// Interactive cursor scale
+document.querySelectorAll('a, button, .learn-card, .play-card, .grow-card, .testimonial-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '50px'; cursor.style.height = '50px';
+    cursor.style.background = 'radial-gradient(circle, #B388FF, #FF6B9D)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '28px'; cursor.style.height = '28px';
+    cursor.style.background = 'radial-gradient(circle, #FFD93D, #FF9F1C)';
+  });
+});
+ 
+// Magic trail dots
+const colors = ['#FF6B9D','#FFD93D','#6BCCA5','#B388FF','#FF8B64','#87CEEB'];
+let dotCount = 0;
+function createMagicDot(x, y) {
+  dotCount++;
+  if (dotCount % 4 !== 0) return;
+  const dot = document.createElement('div');
+  dot.className = 'magic-dot';
+  dot.style.left = x + 'px'; dot.style.top = y + 'px';
+  dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+  document.body.appendChild(dot);
+  setTimeout(() => dot.remove(), 800);
+}
+ 
+// ===== PARTICLES =====
+function createParticles() {
+  const container = document.getElementById('particles');
+  const shapes = ['⭐','✨','🌸','💛','🦋','🌈'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 14 + 8;
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${size}px; height: ${size}px;
+      animation-duration: ${Math.random() * 20 + 15}s;
+      animation-delay: ${Math.random() * 20}s;
+      font-size: ${size}px;
+      background: none;
+    `;
+    p.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+    container.appendChild(p);
+  }
+}
+createParticles();
+ 
+// ===== TWINKLING STARS =====
+function createStars() {
+  const field = document.getElementById('starField');
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-dot';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+    field.appendChild(s);
+  }
+}
+createStars();
+ 
+// ===== GSAP INIT =====
+gsap.registerPlugin(ScrollTrigger);
+ 
+function initHero() {
+  // Rainbow entrance
+  gsap.to('#rainbow', {
+    opacity: 1, duration: 2,
+    ease: 'power2.out', delay: 0.3,
+    onStart: () => {
+      gsap.from('#rainbow path', {
+        drawSVG: '0%',
+        duration: 2.5,
+        stagger: 0.12,
+        ease: 'power2.inOut'
+      });
+    }
+  });
+ 
+  // Hero text entrance
+  gsap.from('.hero-badge', { y: 30, opacity: 0, duration: 0.7, delay: 0.5 });
+  gsap.from('.hero-title', { y: 50, opacity: 0, duration: 0.9, delay: 0.7, ease: 'back.out(1.2)' });
+  gsap.from('.hero-sub', { y: 30, opacity: 0, duration: 0.7, delay: 1.0 });
+  gsap.from('.hero-buttons', { y: 30, opacity: 0, duration: 0.7, delay: 1.2 });
+ 
+  // Stats entrance
+  gsap.from('.stat-bubble', {
+    y: 40, opacity: 0, duration: 0.6,
+    stagger: 0.15, delay: 1.5,
+    ease: 'back.out(1.3)'
+  });
+ 
+  // Count up numbers
+  setTimeout(() => {
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current) + (el.dataset.target == '98' ? '%+' : '+');
+        if (current >= target) clearInterval(timer);
+      }, 30);
+    });
+  }, 1600);
+ 
+  // School building entrance
+  gsap.from('.school-building', {
+    y: 60, opacity: 0, duration: 1.2, delay: 0.8, ease: 'back.out(1.1)'
+  });
+ 
+  // Children entrance
+  gsap.from('.child-bounce', {
+    y: 40, opacity: 0, duration: 0.8,
+    stagger: 0.2, delay: 1.1, ease: 'back.out(1.5)'
+  });
+ 
+  // Trees entrance
+  gsap.from('.tree-svg', {
+    scaleY: 0, opacity: 0, duration: 1,
+    stagger: 0.15, delay: 0.9, transformOrigin: 'bottom center'
+  });
+ 
+  // Balloons entrance
+  gsap.from('.balloon-group', {
+    y: 80, opacity: 0, duration: 1.2,
+    stagger: 0.2, delay: 1.3, ease: 'back.out(1.4)'
+  });
+}
+ 
+// ===== SCROLL TRIGGERS =====
+// Section reveals
+gsap.utils.toArray('.section-reveal').forEach((el, i) => {
+  gsap.fromTo(el,
+    { y: 50, opacity: 0 },
+    {
+      y: 0, opacity: 1, duration: 0.9,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        toggleActions: 'play none none none'
+      },
+      delay: el.style.transitionDelay ? parseFloat(el.style.transitionDelay) : 0
+    }
+  );
+});
+ 
+// Testimonial cards
+gsap.utils.toArray('.testimonial-card').forEach((card, i) => {
+  gsap.to(card, {
+    y: 0, opacity: 1, duration: 0.7,
+    ease: 'back.out(1.2)',
+    scrollTrigger: {
+      trigger: card,
+      start: 'top 88%',
+    },
+    delay: i * 0.12
+  });
+});
+ 
+// Grow plants on scroll
+ScrollTrigger.create({
+  trigger: '#growScene',
+  start: 'top 75%',
+  onEnter: () => {
+    setTimeout(() => {
+      document.querySelectorAll('.plant-grow').forEach((p, i) => {
+        setTimeout(() => { p.classList.add('sprouted'); }, i * 200);
+      });
+    }, 200);
+    setTimeout(() => {
+      document.querySelectorAll('.flower-bloom').forEach((f, i) => {
+        setTimeout(() => { f.classList.add('bloomed'); }, i * 250);
+      });
+    }, 600);
+  }
+});
+ 
+// Parallax on hero
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const sky = document.querySelector('.sky-layer');
+  if (sky) sky.style.transform = `translateY(${scrollY * 0.3}px)`;
+  document.querySelectorAll('.cloud-group').forEach((c, i) => {
+    c.style.transform += ` translateY(${scrollY * (0.1 + i * 0.05)}px)`;
+  });
+});
+ 
+// ===== CTA STARS =====
+function createCtaStars() {
+  const container = document.getElementById('ctaStars');
+  if (!container) return;
+  for (let i = 0; i < 25; i++) {
+    const star = document.createElement('div');
+    star.style.cssText = `
+      position:absolute;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      font-size:${Math.random()*16+8}px;
+      opacity:${Math.random()*0.5+0.2};
+      animation:starTwinkle ${Math.random()*3+1.5}s ease-in-out ${Math.random()*3}s infinite;
+      pointer-events:none;
+    `;
+    star.textContent = Math.random() > 0.5 ? '⭐' : '✨';
+    container.appendChild(star);
+  }
+}
+createCtaStars();
+ 
+// ===== INTERACTIVE: Parallax on mouse move =====
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 20;
+  const y = (e.clientY / window.innerHeight - 0.5) * 10;
+  const sun = document.querySelector('.sun-group');
+  if (sun && window.scrollY < 600) {
+    sun.style.transform = `translate(${x * 0.5}px, ${y * 0.5}px)`;
+  }
+  document.querySelectorAll('.butterfly').forEach((b, i) => {
+    const factor = 0.3 + i * 0.1;
+    b.style.transform += ` translate(${x * factor}px, ${y * factor}px)`;
+  });
+});
+ 
+// ===== MOBILE NAV =====
+const navLinks = document.querySelector('.nav-links');
+ 
+// Add mobile menu toggle if needed
+if (window.innerWidth <= 768) {
+  const menuBtn = document.createElement('button');
+  menuBtn.innerHTML = '☰';
+  menuBtn.style.cssText = 'background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--candy-pink)';
+  menuBtn.addEventListener('click', () => {
+    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '70px';
+    navLinks.style.right = '20px';
+    navLinks.style.background = 'white';
+    navLinks.style.padding = '20px';
+    navLinks.style.borderRadius = '16px';
+    navLinks.style.boxShadow = '0 8px 32px rgba(0,0,0,0.15)';
+    navLinks.style.zIndex = '999';
+  });
+  document.querySelector('nav').appendChild(menuBtn);
+}
+ 
+// Smooth nav highlight on scroll
+window.addEventListener('scroll', () => {
+  const sections = document.querySelectorAll('section[id]');
+  sections.forEach(s => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top < 100 && rect.bottom > 100) {
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.style.background = a.hash === '#' + s.id ? 'var(--candy-light)' : '';
+        a.style.color = a.hash === '#' + s.id ? 'var(--candy-pink)' : '';
+      });
+    }
+  });
+});
+ 
+// ===== BUTTON RIPPLE =====
+document.querySelectorAll('.btn-magic').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const ripple = document.createElement('span');
+    const rect = this.getBoundingClientRect();
+    ripple.style.cssText = `
+      position:absolute;
+      left:${e.clientX - rect.left}px;
+      top:${e.clientY - rect.top}px;
+      width:0;height:0;
+      border-radius:50%;
+      background:rgba(255,255,255,0.4);
+      transform:translate(-50%,-50%);
+      animation:rippleAnim 0.6s ease-out forwards;
+      pointer-events:none;
+    `;
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+ 
+const style = document.createElement('style');
+style.textContent = `@keyframes rippleAnim{to{width:200px;height:200px;opacity:0;}}`;
+document.head.appendChild(style);
+ 
+console.log('%c✨ Wonderland Academy — Where Magic Meets Learning ✨', 'color:#FF6B9D; font-size:16px; font-weight:bold; font-family:cursive');
+</script>
+</body>
+</html>
+ 
